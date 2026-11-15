@@ -181,75 +181,84 @@ PRACTICAL_EMITTER_REWRITES = [
 
 # --- DIRECTIONAL LIGHTING DIRECTIVES TO NEUTRALIZE UNDER RIG_OVERRIDE ---
 
-_SHADOW_ADJECTIVES = r"(?:crisp|sharp|deep|dark|stark|hard|harsh|heavy|black|long|angular|ambient|moody|soft|gentle|subtle|high[- ]?contrast)"
-_LIGHT_ADJECTIVES = r"(?:harsh|hard|direct|directional|blinding|overhead|frontal|on[- ]?camera|paparazzi|ring|strobe|xenon|bare[- ]?bulb|speedlight|dramatic|soft|studio|even|balanced|subtle|red|blue|warm|cool)"
+_SHADOW_ADJECTIVES = r"(?:crisp|sharp|deep|dark|stark|hard|harsh|heavy|black|long|angular|ambient|moody|soft|high[- ]?contrast)"
+_LIGHT_ADJECTIVES = r"(?:harsh|hard|direct|blinding|overhead|frontal|on[- ]?camera|paparazzi|ring|strobe|xenon|bare[- ]?bulb|speedlight|dramatic|subtle|red|blue|warm|cool)"
 
-DIRECTIONAL_LIGHTING_PATTERNS = [
-    # 1. On-camera flash, strobe, speedlight with any leading verbs
-    re.compile(
-        rf"(?:,\s*)?\b(?:(?:and\s+|with\s+|under\s+|lit\s+by\s+|bathed\s+in\s+|illuminated\s+by\s+)?(?:a\s+|an\s+|the\s+)?)?"
-        rf"(?:{_LIGHT_ADJECTIVES}\s+){{1,3}}"
-        r"(?:flash(?:\s+photography)?|strobe|speedlight|bare[- ]?bulb|lighting|light)\b",
-        re.IGNORECASE,
-    ),
-    # 2. Generic "illuminated by / lit by / bathed in [descriptors] [lighting / beams / rays / etc.]"
-    re.compile(
-        r"(?:,\s*)?\b(?:illuminated|lit|bathed)\s+by\s+(?:the\s+|a\s+|an\s+)?"
-        r"(?:[a-zA-Z-]+\s+){0,4}"
-        r"(?:light(?:ing)?|glow|glare|flash(?: photography)?|strobe|beams?|rays?|sunlight|illumination|rim|spotlight)\b"
-        r"(?:\s+from\s+(?:the\s+)?(?:behind|above|below|left|right|front)(?:\s+side)?)?",
-        re.IGNORECASE,
-    ),
-    # 3. "under [descriptors] [spotlight / sunlight / strobe / flash / etc.]"
-    re.compile(
-        r"(?:,\s*)?\bunder\s+(?:the\s+|a\s+|an\s+)?"
-        r"(?:[a-zA-Z-]+\s+){0,3}"
-        r"(?:spot[- ]?light|searchlight|floodlight|strobe|flash|sunlight|direct\s+light|lighting)\s*"
-        r"(?:illumination|lighting|glare)?\b",
-        re.IGNORECASE,
-    ),
-    # 4. Directional lights: rim light, kicker, backlight, side light, split lighting, sunlight
-    re.compile(
-        rf"(?:,\s*)?\b(?:(?:and\s+|with\s+|under\s+|in\s+)?(?:a\s+|an\s+|the\s+)?)?"
-        rf"(?:{_LIGHT_ADJECTIVES}\s+){{0,3}}"
-        r"(?:rim[- ]?light(?:ing)?|kicker(?:\s+light)?|back[- ]?light(?:ing)?|side[- ]?light(?:ing)?|split[- ]?lighting|sunlight|sunbeams?|sun\s+rays?|midday\s+sun|direct\s+sun|key[- ]?light(?:ing)?|spot[- ]?light(?:ing)?)\b"
-        r"(?:\s+from\s+(?:the\s+)?(?:behind|above|below|left|right|front)(?:\s+side)?)?",
-        re.IGNORECASE,
-    ),
-    # 5. Casting shadows clauses: e.g. "deep dark shadows casting on the concrete wall"
-    re.compile(
-        rf"(?:,\s*)?(?<!\beye\s)(?<!\bo'clock\s)(?<!\bbeard\s)\b(?:and\s+|with\s+)?"
-        rf"(?:{_SHADOW_ADJECTIVES}\s+){{0,4}}shadows\s+(?:casting|falling|projected)"
-        r"(?:\s+(?:on|onto|across|against|over|behind)\s+[a-zA-Z-]+(?:\s+[a-zA-Z-]+){0,3})?\b",
-        re.IGNORECASE,
-    ),
-    re.compile(
-        rf"(?:,\s*)?(?<!\beye\s)(?<!\bo'clock\s)(?<!\bbeard\s)\b(?:and\s+|with\s+)?(?:casting|casts)\s+(?:a\s+|an\s+|the\s+)?"
-        rf"(?:{_SHADOW_ADJECTIVES}\s+){{0,4}}shadows?"
-        r"(?:\s+(?:on|onto|across|against|over|behind)\s+[a-zA-Z-]+(?:\s+[a-zA-Z-]+){0,3})?\b",
-        re.IGNORECASE,
-    ),
-    # Compound shadow adjectives: e.g. "crisp sharp shadows", "deep dark shadows"
-    re.compile(
-        rf"(?:,\s*)?(?<!\beye\s)(?<!\bo'clock\s)(?<!\bbeard\s)\b(?:and\s+|with\s+)?"
-        rf"(?:{_SHADOW_ADJECTIVES}\s+){{1,4}}shadows?\b",
-        re.IGNORECASE,
-    ),
-    # 6. In darkness clauses: "sitting in total darkness", "in darkness"
-    re.compile(
-        r"(?:,\s*)?\b(?:sitting\s+|standing\s+|lying\s+)?(?:in|into|amid|within)\s+"
-        r"(?:the\s+)?"
-        r"(?:pitch[- ]?blackness|pitch[- ]?darkness|total\s+darkness|complete\s+darkness|utter\s+darkness|absolute\s+darkness|darkness)\b",
-        re.IGNORECASE,
-    ),
-    # 7. Chiaroscuro & high contrast
-    re.compile(
-        r"(?:,\s*)?\b(?:dramatic|heavy|stark|deep|intense|extreme|high[- ]?contrast|classic)?\s*"
-        r"(?:chiaroscuro(?:\s+lighting)?|tenebrism|caravaggio\s+lighting|rembrandt\s+lighting|split\s+lighting|"
-        r"half[- ]?lit\s+face|half\s+in\s+shadow|film\s+noir\s+lighting|stark\s+contrast|harsh\s+contrast)\b",
-        re.IGNORECASE,
-    ),
-]
+_KREA2_SHADOW_ADJECTIVES = r"(?:crisp|sharp|deep|dark|stark|hard|harsh|heavy|black|long|angular|ambient|moody|soft|gentle|subtle|high[- ]?contrast)"
+_KREA2_LIGHT_ADJECTIVES = r"(?:harsh|hard|direct|directional|blinding|overhead|frontal|on[- ]?camera|paparazzi|ring|strobe|xenon|bare[- ]?bulb|speedlight|dramatic|soft|studio|even|balanced|subtle|red|blue|warm|cool)"
+
+
+def _compile_directional_patterns(shadow_adj: str, light_adj: str):
+    return [
+        # 1. On-camera flash, strobe, speedlight with any leading verbs
+        re.compile(
+            rf"(?:,\s*)?\b(?:(?:and\s+|with\s+|under\s+|lit\s+by\s+|bathed\s+in\s+|illuminated\s+by\s+)?(?:a\s+|an\s+|the\s+)?)?"
+            rf"(?:{light_adj}\s+){{1,3}}"
+            r"(?:flash(?:\s+photography)?|strobe|speedlight|bare[- ]?bulb|lighting|light)\b",
+            re.IGNORECASE,
+        ),
+        # 2. Generic "illuminated by / lit by / bathed in [descriptors] [lighting / beams / rays / etc.]"
+        re.compile(
+            r"(?:,\s*)?\b(?:illuminated|lit|bathed)\s+by\s+(?:the\s+|a\s+|an\s+)?"
+            r"(?:[a-zA-Z-]+\s+){0,4}"
+            r"(?:light(?:ing)?|glow|glare|flash(?: photography)?|strobe|beams?|rays?|sunlight|illumination|rim|spotlight)\b"
+            r"(?:\s+from\s+(?:the\s+)?(?:behind|above|below|left|right|front)(?:\s+side)?)?",
+            re.IGNORECASE,
+        ),
+        # 3. "under [descriptors] [spotlight / sunlight / strobe / flash / etc.]"
+        re.compile(
+            r"(?:,\s*)?\bunder\s+(?:the\s+|a\s+|an\s+)?"
+            r"(?:[a-zA-Z-]+\s+){0,3}"
+            r"(?:spot[- ]?light|searchlight|floodlight|strobe|flash|sunlight|direct\s+light|lighting)\s*"
+            r"(?:illumination|lighting|glare)?\b",
+            re.IGNORECASE,
+        ),
+        # 4. Directional lights: rim light, kicker, backlight, side light, split lighting, sunlight
+        re.compile(
+            rf"(?:,\s*)?\b(?:(?:and\s+|with\s+|under\s+|in\s+)?(?:a\s+|an\s+|the\s+)?)?"
+            rf"(?:{light_adj}\s+){{0,3}}"
+            r"(?:rim[- ]?light(?:ing)?|kicker(?:\s+light)?|back[- ]?light(?:ing)?|side[- ]?light(?:ing)?|split[- ]?lighting|sunlight|sunbeams?|sun\s+rays?|midday\s+sun|direct\s+sun|key[- ]?light(?:ing)?|spot[- ]?light(?:ing)?)\b"
+            r"(?:\s+from\s+(?:the\s+)?(?:behind|above|below|left|right|front)(?:\s+side)?)?",
+            re.IGNORECASE,
+        ),
+        # 5. Casting shadows clauses: e.g. "deep dark shadows casting on the concrete wall"
+        re.compile(
+            rf"(?:,\s*)?(?<!\beye\s)(?<!\bo'clock\s)(?<!\bbeard\s)\b(?:and\s+|with\s+)?"
+            rf"(?:{shadow_adj}\s+){{0,4}}shadows\s+(?:casting|falling|projected)"
+            r"(?:\s+(?:on|onto|across|against|over|behind)\s+[a-zA-Z-]+(?:\s+[a-zA-Z-]+){0,3})?\b",
+            re.IGNORECASE,
+        ),
+        re.compile(
+            rf"(?:,\s*)?(?<!\beye\s)(?<!\bo'clock\s)(?<!\bbeard\s)\b(?:and\s+|with\s+)?(?:casting|casts)\s+(?:a\s+|an\s+|the\s+)?"
+            rf"(?:{shadow_adj}\s+){{0,4}}shadows?"
+            r"(?:\s+(?:on|onto|across|against|over|behind)\s+[a-zA-Z-]+(?:\s+[a-zA-Z-]+){0,3})?\b",
+            re.IGNORECASE,
+        ),
+        # Compound shadow adjectives: e.g. "crisp sharp shadows", "deep dark shadows"
+        re.compile(
+            rf"(?:,\s*)?(?<!\beye\s)(?<!\bo'clock\s)(?<!\bbeard\s)\b(?:and\s+|with\s+)?"
+            rf"(?:{shadow_adj}\s+){{1,4}}shadows?\b",
+            re.IGNORECASE,
+        ),
+        # 6. In darkness clauses: "sitting in total darkness", "in darkness"
+        re.compile(
+            r"(?:,\s*)?\b(?:sitting\s+|standing\s+|lying\s+)?(?:in|into|amid|within)\s+"
+            r"(?:the\s+)?"
+            r"(?:pitch[- ]?blackness|pitch[- ]?darkness|total\s+darkness|complete\s+darkness|utter\s+darkness|absolute\s+darkness|darkness)\b",
+            re.IGNORECASE,
+        ),
+        # 7. Chiaroscuro & high contrast
+        re.compile(
+            r"(?:,\s*)?\b(?:dramatic|heavy|stark|deep|intense|extreme|high[- ]?contrast|classic)?\s*"
+            r"(?:chiaroscuro(?:\s+lighting)?|tenebrism|caravaggio\s+lighting|rembrandt\s+lighting|split\s+lighting|"
+            r"half[- ]?lit\s+face|half\s+in\s+shadow|film\s+noir\s+lighting|stark\s+contrast|harsh\s+contrast)\b",
+            re.IGNORECASE,
+        ),
+    ]
+
+
+DIRECTIONAL_LIGHTING_PATTERNS = _compile_directional_patterns(_SHADOW_ADJECTIVES, _LIGHT_ADJECTIVES)
+KREA2_DIRECTIONAL_LIGHTING_PATTERNS = _compile_directional_patterns(_KREA2_SHADOW_ADJECTIVES, _KREA2_LIGHT_ADJECTIVES)
 
 
 @dataclass
@@ -289,6 +298,7 @@ class SceneDescription:
 def parse_scene_description(
     prompt: str,
     lighting_policy: str = LightingPolicy.RIG_OVERRIDE.value,
+    target_engine: str = "Flux.1",
 ) -> SceneDescription:
     """
     Parses an arbitrary master prompt into a structured SceneDescription.
@@ -322,8 +332,9 @@ def parse_scene_description(
             emitters.append({"type": em_name, "raw": m.group(0), "mode": "hybrid" if is_hybrid else "override"})
         text = pat.sub(repl, text)
 
-    # 3. Strip directional lighting directives
-    for pat in DIRECTIONAL_LIGHTING_PATTERNS:
+    # 3. Strip directional lighting directives (Krea 2 gets expanded studio-wording strip; FLUX/SDXL keeps v1.0 exact)
+    patterns = KREA2_DIRECTIONAL_LIGHTING_PATTERNS if "Krea 2" in str(target_engine) else DIRECTIONAL_LIGHTING_PATTERNS
+    for pat in patterns:
         for m in pat.finditer(text):
             clause = m.group(0).strip(" ,.")
             if clause and clause not in directives:

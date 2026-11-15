@@ -214,7 +214,7 @@ def synthesize_high_signal_prompt(
             parts.append(f"{r_weight} {r_kelvin}K {r_mood} edge rim light along outer silhouette {r_dir}")
 
         if not parts:
-            return "unlit dark ambient exposure"
+            return ""
         if k_active and not f_enabled and k_int >= 1.0:
             parts.append("deep unlit shadow side")
         return ", ".join(parts)

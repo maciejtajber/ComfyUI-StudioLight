@@ -38,6 +38,15 @@ class TestKrea2V02(unittest.TestCase):
         self.assertEqual(out_p2, p2_default)
         self.assertEqual(json.loads(rep)["optical_conditioning"], "passthrough_v1")
 
+        # Exact main@v1.0 regex parity on shared FLUX/SDXL prompts (bundled portrait clause must remain verbatim for FLUX)
+        legacy_prompt = "Portrait. Soft directional studio lighting casting gentle shadows."
+        _c_fx, _p1_fx, p2_fx = scene_profile(legacy_prompt, target_engine="Flux.1")
+        _c_sd, _p1_sd, p2_sd = scene_profile(legacy_prompt, target_engine="SDXL")
+        _c_kr, _p1_kr, p2_kr = scene_profile(legacy_prompt, target_engine="Krea 2")
+        self.assertEqual(p2_fx, "Portrait. Soft directional studio lighting casting gentle shadows")
+        self.assertEqual(p2_sd, p2_fx)
+        self.assertEqual(p2_kr, "Portrait")
+
     def test_rig_schema_order_and_telemetry_engine(self):
         inputs = StudioLightRig.INPUT_TYPES()
         opts = list(inputs["optional"].keys())
@@ -78,6 +87,38 @@ class TestKrea2V02(unittest.TestCase):
         self.assertIn("deep unlit shadow side", lower)
         for forbidden in ("softbox", "c-stand", "umbrella", "skin pores", "35mm", "grain", "freckles"):
             self.assertNotIn(forbidden, lower)
+
+    def test_krea2_zero_lights_preserve_bright_and_practical_scenes(self):
+        off_key = {"enabled": False, "azimuth": 45.0, "elevation": 35.0, "intensity": 1.0, "kelvin": 5500, "modifier": "Octabox (Soft)"}
+        zero_fill = {"enabled": True, "azimuth": -30.0, "elevation": 10.0, "intensity": 0.0, "kelvin": 5500, "modifier": "Octabox (Soft)"}
+        near_zero_rim = {"enabled": True, "azimuth": 150.0, "elevation": 35.0, "intensity": 0.05, "kelvin": 6500, "modifier": "Stripbox"}
+
+        cue = synthesize_high_signal_prompt(off_key, zero_fill, near_zero_rim, target_engine="Krea 2")
+        self.assertEqual(cue, "")
+
+        sc = StudioLightSceneContract()
+        assembler = StudioLightPass2Prompt()
+        for prompt in (
+            "Daylight chrome watch in a bright room",
+            "Dark alleyway lit by a glowing neon sign at midnight",
+        ):
+            contract, _p1, p2_scene, _ = sc.build(
+                master_prompt=prompt,
+                environment="Auto",
+                ambient_intent="Auto",
+                refinement_mode="Auto",
+                target_engine="Krea 2",
+            )
+            assembled, rep = assembler.assemble(
+                contract,
+                p2_scene,
+                detail_style="None (Neutral / Product)",
+                lighting_prompt=cue,
+                telemetry={"target_engine": "Krea 2"},
+            )
+            self.assertNotIn("unlit dark ambient exposure", assembled.lower())
+            self.assertEqual(assembled, p2_scene)
+            self.assertEqual(json.loads(rep)["optical_conditioning"], "absent")
 
     def test_krea2_pass1_respects_dark_ambient_intent(self):
         _c_bright, p1_bright, _ = scene_profile(

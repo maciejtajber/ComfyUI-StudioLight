@@ -38,7 +38,7 @@ def scene_profile(prompt, environment='Auto', ambient_intent='Auto', target_engi
     bright = bool(re.search(r'\b(?:daylight|daytime|brightly lit|high[- ]key|sunny|noon)\b', p))
     intent = ambient_intent if ambient_intent != 'Auto' else 'Dark' if dark else 'Bright' if bright else 'Unspecified'
     policy = 'HYBRID_PRACTICAL' if practicals else 'RIG_OVERRIDE'
-    scene = parse_scene_description(prompt, lighting_policy=policy)
+    scene = parse_scene_description(prompt, lighting_policy=policy, target_engine=target_engine)
     capture = 'Preserve Environmental Tone' if intent == 'Dark' else 'Neutral Diffuse Reference'
     p1 = build_pass1_prompt_v2(scene, capture_guidance=capture, target_engine=target_engine)
     p2 = build_pass2_prompt_v2(scene, lighting_policy=policy)
