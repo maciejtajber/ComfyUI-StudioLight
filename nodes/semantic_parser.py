@@ -181,8 +181,8 @@ PRACTICAL_EMITTER_REWRITES = [
 
 # --- DIRECTIONAL LIGHTING DIRECTIVES TO NEUTRALIZE UNDER RIG_OVERRIDE ---
 
-_SHADOW_ADJECTIVES = r"(?:crisp|sharp|deep|dark|stark|hard|harsh|heavy|black|long|angular|ambient|moody|soft|high[- ]?contrast)"
-_LIGHT_ADJECTIVES = r"(?:harsh|hard|direct|blinding|overhead|frontal|on[- ]?camera|paparazzi|ring|strobe|xenon|bare[- ]?bulb|speedlight|dramatic|subtle|red|blue|warm|cool)"
+_SHADOW_ADJECTIVES = r"(?:crisp|sharp|deep|dark|stark|hard|harsh|heavy|black|long|angular|ambient|moody|soft|gentle|subtle|high[- ]?contrast)"
+_LIGHT_ADJECTIVES = r"(?:harsh|hard|direct|directional|blinding|overhead|frontal|on[- ]?camera|paparazzi|ring|strobe|xenon|bare[- ]?bulb|speedlight|dramatic|soft|studio|even|balanced|subtle|red|blue|warm|cool)"
 
 DIRECTIONAL_LIGHTING_PATTERNS = [
     # 1. On-camera flash, strobe, speedlight with any leading verbs

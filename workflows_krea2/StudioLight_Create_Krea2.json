@@ -2,7 +2,7 @@
   "id": "8cfe85ad-eabb-4a05-8742-8080ebd9d2f5",
   "revision": 1,
   "last_node_id": 111,
-  "last_link_id": 158,
+  "last_link_id": 150,
   "nodes": [
     {
       "id": 8,
@@ -84,8 +84,7 @@
           "type": "STUDIOLIGHT_SCENE_CONTRACT",
           "links": [
             132,
-            145,
-            153
+            145
           ]
         },
         {
@@ -101,7 +100,7 @@
           "name": "pass2_scene_prompt",
           "type": "STRING",
           "links": [
-            154
+            146
           ]
         },
         {
@@ -915,7 +914,7 @@
           "localized_name": "source",
           "name": "source",
           "type": "*",
-          "link": 157
+          "link": 149
         }
       ],
       "outputs": [
@@ -966,7 +965,7 @@
           "widget": {
             "name": "text"
           },
-          "link": 158
+          "link": 150
         }
       ],
       "outputs": [
@@ -1017,7 +1016,7 @@
         "# StudioLight \u2014 Krea 2 Raw (Comfy-Org Native)\n## Draft-to-Relight Pipeline (Qwen3-VL + Krea 2 Raw INT8 ConvRot)\n\n### Loaded Stack\n* Diffusion UNET: `krea2_raw_int8_convrot.safetensors` (stock `UNETLoader`, no custom loader / no LoRAs)\n* Text Encoder: `qwen3vl_4b_fp8_scaled.safetensors` (`CLIPLoader`, `type=krea2`)\n* VAE: `qwen_image_vae.safetensors`\n* Surface Normals: `marigold-normals-v1-1` | Albedo De-Light: `marigold-iid-lighting-v1-1`\n* Depth & Masking: `Depth Anything V2` + `BiRefNet-general`\n\n### Calibrated Krea 2 Raw Settings\n1. **No FluxGuidance:** Uses true Classifier-Free Guidance (`CFG`) directly on the KSamplers.\n2. **Beta Scheduler (`euler / beta`):** Required instead of `simple` so Krea 2 Raw (`shift=1.15`) spends enough low-sigma steps to preserve skin pores, fabric weave, and film grain.\n3. **Pass 1 (`52 / 52`, `CFG 3.5`):** Full convergence gives crisp anatomy & texture before `Marigold De-Light` strips baked highlights.\n4. **Pass 2 (`52` steps, `CFG 3.2`, `denoise 0.50`):** `26` active steps; keeps pores crisp without cool blue cast.\n5. **Relighting Daylight Shots:** Switch `StudioLightConsistentComposite` to **`Replace subject light`** (`source_preservation 0.00\u20130.20`) so presets like `Film Noir` or `Golden Hour` can reshape existing daylight.\n"
       ],
       "widgets_values_named": {
-        "text": "# StudioLight v1.0\n## Create Studio (Draft-to-Relight Pipeline)\n\n### Required Model Downloads (Direct Links)\n\n* Diffusion UNET: [flux1-krea-dev_fp8_scaled.safetensors](https://huggingface.co/KreaAI/flux1-krea-dev-fp8-scaled/blob/main/flux1-krea-dev_fp8_scaled.safetensors) (or standard flux1-dev / GGUF quants)\n* Text Encoders: [clip_l.safetensors](https://huggingface.co/comfyanonymous/flux_text_encoders/blob/main/clip_l.safetensors) + [t5xxl_fp16.safetensors](https://huggingface.co/comfyanonymous/flux_text_encoders/blob/main/t5xxl_fp16.safetensors) (or t5xxl_fp8)\n* VAE: [ae.safetensors](https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/ae.safetensors)\n* Surface Normals: [prs-eth/marigold-normals-v1-1](https://huggingface.co/prs-eth/marigold-normals-v1-1) (Auto-downloaded on first run)\n* Albedo De-Light: [prs-eth/marigold-iid-lighting-v1-1](https://huggingface.co/prs-eth/marigold-iid-lighting-v1-1) (Auto-downloaded on first run)\n* Depth & Masking: [Depth Anything V2 ViT-L](https://huggingface.co/depth-anything/Depth-Anything-V2-Large) + [BiRefNet-general](https://huggingface.co/ZhengPeng7/BiRefNet)\n\n### Quick Start\n\n1. Prompt: Enter subject description in Base Subject Prompt (Green Box). Flux works best with an empty Negative prompt. If adding negative terms, raise CFG to 2.5 - 3.5.\n2. Light Rig: Dial light coordinates and Kelvin colors on StudioLightRig. Check the 2D Studio Radar and Chrome Ball for real-time aim feedback.\n3. Queue: Pass 1 generates the base subject; Pass 2 synthesizes physical 3D shadows and specular reflections into skin and clothing.\n\n### Calibration Rules\n\n* Pass 2 Denoise (KSampler): 0.48 - 0.55 is the calibrated artist sweet spot for rich skin textures and soft shadow wrapping. Use 0.35 - 0.42 when flipping light direction 180\u00b0 for strict directional shadow enforcement. Values above 0.60 allow AI diffusion to override 3D lighting.\n\n* DeLight Strength (DeLight Strength): Use 1.00 when changing light direction 180\u00b0 to completely wipe old shadows from the base plate. Use 0.70 - 0.85 to preserve subtle natural skin ambient occlusion during softer relighting.\n\n* Operating Mode (Consistent Relighting): Use Replace subject light for studio portraits to light the person while keeping the background scenery untouched. Use Add studio light for environmental scenes (caveman, dark rooms, street lamps) to splash physical light onto walls, ceiling, and floor with inverse-square falloff.\n\n* Scene Contract (StudioLight Scene Contract): Auto detects outdoor vs indoor prompts. Set to Open manually to guarantee sky and cloud protection from studio flashes. Set to Enclosed for interior light bounce.\n\nCreated by METAMATERIAL / Maciej Tajber (MIT License)"
+        "text": "# StudioLight \u2014 Krea 2 Raw (Comfy-Org Native)\n## Draft-to-Relight Pipeline (Qwen3-VL + Krea 2 Raw INT8 ConvRot)\n\n### Loaded Stack\n* Diffusion UNET: `krea2_raw_int8_convrot.safetensors` (stock `UNETLoader`, no custom loader / no LoRAs)\n* Text Encoder: `qwen3vl_4b_fp8_scaled.safetensors` (`CLIPLoader`, `type=krea2`)\n* VAE: `qwen_image_vae.safetensors`\n* Surface Normals: `marigold-normals-v1-1` | Albedo De-Light: `marigold-iid-lighting-v1-1`\n* Depth & Masking: `Depth Anything V2` + `BiRefNet-general`\n\n### Calibrated Krea 2 Raw Settings\n1. **No FluxGuidance:** Uses true Classifier-Free Guidance (`CFG`) directly on the KSamplers.\n2. **Beta Scheduler (`euler / beta`):** Required instead of `simple` so Krea 2 Raw (`shift=1.15`) spends enough low-sigma steps to preserve skin pores, fabric weave, and film grain.\n3. **Pass 1 (`52 / 52`, `CFG 3.5`):** Full convergence gives crisp anatomy & texture before `Marigold De-Light` strips baked highlights.\n4. **Pass 2 (`52` steps, `CFG 3.2`, `denoise 0.50`):** `26` active steps; keeps pores crisp without cool blue cast.\n5. **Relighting Daylight Shots:** Switch `StudioLightConsistentComposite` to **`Replace subject light`** (`source_preservation 0.00\u20130.20`) so presets like `Film Noir` or `Golden Hour` can reshape existing daylight.\n"
       },
       "color": "#df691a",
       "bgcolor": "#cb5506"
@@ -1742,7 +1741,7 @@
         "StudioLight_Krea2_Create"
       ],
       "widgets_values_named": {
-        "filename_prefix": "StudioLight_Master"
+        "filename_prefix": "StudioLight_Krea2_Create"
       },
       "color": "#222",
       "bgcolor": "#000"
@@ -1898,10 +1897,10 @@
       "widgets_values_named": {
         "seed": 424242,
         "control_after_generate": "fixed",
-        "steps": 30,
-        "cfg": 1,
+        "steps": 52,
+        "cfg": 3.2,
         "sampler_name": "euler",
-        "scheduler": "simple",
+        "scheduler": "beta",
         "denoise": 0.5
       },
       "color": "#1b3447",
@@ -2246,8 +2245,7 @@
           "type": "STRING",
           "slot_index": 2,
           "links": [
-            147,
-            155
+            147
           ]
         },
         {
@@ -2264,8 +2262,7 @@
           "slot_index": 4,
           "links": [
             131,
-            148,
-            156
+            148
           ]
         }
       ],
@@ -2553,7 +2550,7 @@
           "localized_name": "negative",
           "name": "negative",
           "type": "CONDITIONING",
-          "link": 152
+          "link": 144
         },
         {
           "localized_name": "latent_image",
@@ -2676,12 +2673,12 @@
         "add_noise": "enable",
         "noise_seed": 424242,
         "control_after_generate": "fixed",
-        "steps": 30,
-        "cfg": 1,
+        "steps": 52,
+        "cfg": 3.5,
         "sampler_name": "euler",
-        "scheduler": "simple",
+        "scheduler": "beta",
         "start_at_step": 0,
-        "end_at_step": 20,
+        "end_at_step": 52,
         "return_with_leftover_noise": "disable"
       },
       "color": "#1b3447",
@@ -2742,7 +2739,7 @@
         "default"
       ],
       "widgets_values_named": {
-        "unet_name": "flux1-krea-dev.safetensors",
+        "unet_name": "krea2_raw_int8_convrot.safetensors",
         "weight_dtype": "default"
       },
       "color": "#2a363b",
@@ -2773,8 +2770,7 @@
             1,
             2,
             3,
-            143,
-            151
+            143
           ]
         }
       ],
@@ -2788,10 +2784,9 @@
         "default"
       ],
       "widgets_values_named": {
-        "clip_name1": "clip_l.safetensors",
-        "clip_name2": "t5xxl_fp16.safetensors",
-        "type": "flux",
-        "device": "cpu"
+        "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
+        "type": "krea2",
+        "device": "default"
       },
       "color": "#2a363b",
       "bgcolor": "#3f5159"
@@ -2844,7 +2839,7 @@
         "qwen_image_vae.safetensors"
       ],
       "widgets_values_named": {
-        "vae_name": "ae.safetensors"
+        "vae_name": "qwen_image_vae.safetensors"
       },
       "color": "#2a363b",
       "bgcolor": "#3f5159"
@@ -3010,7 +3005,9 @@
           "name": "CONDITIONING",
           "type": "CONDITIONING",
           "slot_index": 0,
-          "links": []
+          "links": [
+            144
+          ]
         }
       ],
       "title": "Negative Conditioning (Pass 1 Open-Shade)",
@@ -3053,19 +3050,13 @@
           "localized_name": "pass2_scene_prompt",
           "name": "pass2_scene_prompt",
           "type": "STRING",
-          "widget": {
-            "name": "pass2_scene_prompt"
-          },
-          "link": null
+          "link": 146
         },
         {
           "localized_name": "lighting_prompt",
           "name": "lighting_prompt",
           "shape": 7,
           "type": "STRING",
-          "widget": {
-            "name": "lighting_prompt"
-          },
           "link": 147
         },
         {
@@ -3094,146 +3085,6 @@
           "links": [
             149,
             150
-          ]
-        },
-        {
-          "localized_name": "report",
-          "name": "report",
-          "type": "STRING",
-          "slot_index": 1,
-          "links": []
-        }
-      ],
-      "title": "StudioLight Pass 2 Prompt Assembler",
-      "properties": {
-        "Node name for S&R": "StudioLightPass2Prompt"
-      },
-      "widgets_values": [
-        "Portrait (Natural Skin & Film)"
-      ],
-      "widgets_values_named": {
-        "detail_style": "Portrait (Natural Skin & Film)"
-      },
-      "color": "#223",
-      "bgcolor": "#335"
-    },
-    {
-      "id": 111,
-      "type": "CLIPTextEncode",
-      "pos": [
-        -3280,
-        400
-      ],
-      "size": [
-        380,
-        140
-      ],
-      "flags": {},
-      "order": 49,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "clip",
-          "name": "clip",
-          "type": "CLIP",
-          "link": 151
-        },
-        {
-          "localized_name": "text",
-          "name": "text",
-          "type": "STRING",
-          "widget": {
-            "name": "text"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "CONDITIONING",
-          "name": "CONDITIONING",
-          "type": "CONDITIONING",
-          "slot_index": 0,
-          "links": [
-            152
-          ]
-        }
-      ],
-      "title": "Negative Conditioning (Pass 1 Open-Shade)",
-      "properties": {
-        "Node name for S&R": "CLIPTextEncode",
-        "cnr_id": "comfy-core",
-        "ver": "0.30.0"
-      },
-      "widgets_values": [
-        "blurry, plastic skin, smooth airbrushed skin, oversaturated, harsh digital sharpening, deformed anatomy, low detail, artifacts, harsh directional shadows, crushed blacks, clipped highlights"
-      ],
-      "widgets_values_named": {
-        "text": "blurry, plastic skin, smooth airbrushed skin, oversaturated, harsh digital sharpening, deformed anatomy, low detail, artifacts, harsh directional shadows, crushed blacks, clipped highlights"
-      },
-      "color": "#743d3d",
-      "bgcolor": "#602929"
-    },
-    {
-      "id": 110,
-      "type": "StudioLightPass2Prompt",
-      "pos": [
-        160,
-        -140
-      ],
-      "size": [
-        380,
-        160
-      ],
-      "flags": {},
-      "order": 50,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "scene_contract",
-          "name": "scene_contract",
-          "type": "STUDIOLIGHT_SCENE_CONTRACT",
-          "link": 153
-        },
-        {
-          "localized_name": "pass2_scene_prompt",
-          "name": "pass2_scene_prompt",
-          "type": "STRING",
-          "link": 154
-        },
-        {
-          "localized_name": "lighting_prompt",
-          "name": "lighting_prompt",
-          "shape": 7,
-          "type": "STRING",
-          "link": 155
-        },
-        {
-          "localized_name": "telemetry",
-          "name": "telemetry",
-          "shape": 7,
-          "type": "STUDIOLIGHT_TELEMETRY",
-          "link": 156
-        },
-        {
-          "localized_name": "detail_style",
-          "name": "detail_style",
-          "type": "COMBO",
-          "widget": {
-            "name": "detail_style"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "pass2_prompt",
-          "name": "pass2_prompt",
-          "type": "STRING",
-          "slot_index": 0,
-          "links": [
-            157,
-            158
           ]
         },
         {
@@ -3652,12 +3503,28 @@
       "CLIP"
     ],
     [
+      144,
+      111,
+      0,
+      11,
+      2,
+      "CONDITIONING"
+    ],
+    [
       145,
       8,
       0,
       110,
       0,
       "STUDIOLIGHT_SCENE_CONTRACT"
+    ],
+    [
+      146,
+      8,
+      2,
+      110,
+      1,
+      "STRING"
     ],
     [
       147,
@@ -3685,70 +3552,6 @@
     ],
     [
       150,
-      110,
-      0,
-      23,
-      1,
-      "STRING"
-    ],
-    [
-      151,
-      2,
-      0,
-      111,
-      0,
-      "CLIP"
-    ],
-    [
-      152,
-      111,
-      0,
-      11,
-      2,
-      "CONDITIONING"
-    ],
-    [
-      153,
-      8,
-      0,
-      110,
-      0,
-      "STUDIOLIGHT_SCENE_CONTRACT"
-    ],
-    [
-      154,
-      8,
-      2,
-      110,
-      1,
-      "STRING"
-    ],
-    [
-      155,
-      15,
-      2,
-      110,
-      2,
-      "STRING"
-    ],
-    [
-      156,
-      15,
-      4,
-      110,
-      3,
-      "STUDIOLIGHT_TELEMETRY"
-    ],
-    [
-      157,
-      110,
-      0,
-      22,
-      0,
-      "*"
-    ],
-    [
-      158,
       110,
       0,
       23,

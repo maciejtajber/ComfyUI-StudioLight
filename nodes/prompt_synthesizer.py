@@ -69,30 +69,30 @@ def get_azimuth_direction_token(
 
     if "Krea 2" in target_engine:
         if elev > 50:
-            elev_str = "from a steep overhead angle"
+            elev_adj = "a steep overhead"
         elif elev > 15:
-            elev_str = "from an elevated angle"
+            elev_adj = "an elevated"
         elif elev >= -10:
-            elev_str = "at eye level"
+            elev_adj = "an eye-level"
         else:
-            elev_str = "from a low angle"
+            elev_adj = "a low"
 
         if abs(az) <= 18:
-            return f"directly from the front {elev_str}"
+            return f"from {elev_adj} frontal angle"
         elif 18 < az <= 65:
-            return f"from the front-right {elev_str}"
+            return f"from {elev_adj} front-right angle"
         elif -65 <= az < -18:
-            return f"from the front-left {elev_str}"
+            return f"from {elev_adj} front-left angle"
         elif 65 < az <= 115:
-            return f"from the right side {elev_str}"
+            return f"from {elev_adj} right side"
         elif -115 <= az < -65:
-            return f"from the left side {elev_str}"
+            return f"from {elev_adj} left side"
         elif 115 < az <= 165:
-            return f"from behind toward the rear right {elev_str}"
+            return f"from {elev_adj} rear-right"
         elif -165 <= az < -115:
-            return f"from behind toward the rear left {elev_str}"
+            return f"from {elev_adj} rear-left"
         else:
-            return f"directly behind the subject {elev_str}"
+            return f"from {elev_adj} behind"
 
     if elev > 50:
         elev_str = "from steep overhead angle"
@@ -201,7 +201,8 @@ def synthesize_high_signal_prompt(
         if k_active:
             k_weight = "strong" if k_int >= 1.25 else ("subtle" if k_int <= 0.45 else "calibrated")
             k_opt = _krea2_optical(k_mod_raw)
-            parts.append(f"{k_weight} {k_kelvin}K {k_mood} key light {k_dir} with {k_opt}")
+            k_role = "split key light" if (abs(float(k_az)) >= 55 and not f_enabled and k_int >= 1.0) else "key light"
+            parts.append(f"{k_weight} {k_kelvin}K {k_mood} {k_role} {k_dir} with {k_opt}")
         if f_enabled:
             f_kelvin = int(fill_params.get("kelvin", 4800))
             f_weight = "balanced" if f_int >= 0.45 else "subtle"
@@ -210,7 +211,7 @@ def synthesize_high_signal_prompt(
         if r_enabled:
             r_kelvin = int(rim_params.get("kelvin", 6500))
             r_weight = "crisp prominent" if r_int >= 1.15 else "delicate"
-            parts.append(f"{r_weight} {r_kelvin}K {r_mood} edge rim separation {r_dir}")
+            parts.append(f"{r_weight} {r_kelvin}K {r_mood} edge rim light along outer silhouette {r_dir}")
 
         if not parts:
             return "unlit dark ambient exposure"

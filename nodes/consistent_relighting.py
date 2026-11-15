@@ -314,9 +314,10 @@ class StudioLightPass2Prompt:
         if opt_cue:
             clauses.append(opt_cue)
         if detail_style == 'Portrait (Natural Skin & Film)':
-            clauses.append('rich natural skin pores, micro-texture, subtle 35mm film grain')
+            clauses.append('rich natural skin pores, micro-freckles, subtle 35mm film grain')
 
         assembled = ', '.join(clauses)
+        assembled = re.sub(r'\.\s*,', ', ', assembled)
         assembled = re.sub(r'\s*,\s*,+', ', ', assembled)
         assembled = re.sub(r'\s{2,}', ' ', assembled).strip(' ,.')
 
