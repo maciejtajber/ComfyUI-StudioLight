@@ -22,7 +22,7 @@ def encode_display(hdr, baseline=None):
     return torch.where(x <= .0031308, x * 12.92, 1.055 * x.clamp_min(1e-12).pow(1 / 2.4) - .055).clamp(0, 1)
 
 
-def scene_profile(prompt, environment='Auto', ambient_intent='Auto'):
+def scene_profile(prompt, environment='Auto', ambient_intent='Auto', target_engine='Flux.1'):
     p = prompt.lower()
     practicals = sorted(set(re.findall(r'\b(?:torches|torch|flames?|candles?|lanterns?|neon|lasers?|campfire|bonfire|smartphone|phone screen|glowing screen|glowing sign)\b', p)))
     indoor = bool(re.search(r'\b(?:inside|indoor|interior|cave|cavern|room|club|nightclub|rave|tunnel|warehouse)\b', p))
@@ -40,11 +40,12 @@ def scene_profile(prompt, environment='Auto', ambient_intent='Auto'):
     policy = 'HYBRID_PRACTICAL' if practicals else 'RIG_OVERRIDE'
     scene = parse_scene_description(prompt, lighting_policy=policy)
     capture = 'Preserve Environmental Tone' if intent == 'Dark' else 'Neutral Diffuse Reference'
-    p1 = build_pass1_prompt_v2(scene, capture_guidance=capture)
+    p1 = build_pass1_prompt_v2(scene, capture_guidance=capture, target_engine=target_engine)
     p2 = build_pass2_prompt_v2(scene, lighting_policy=policy)
     contract = {'schema_version': 1, 'original_prompt': prompt, 'environment': inferred if environment == 'Auto' else environment,
                 'environment_inferred': inferred, 'ambient_intent': intent, 'practicals': practicals,
                 'lighting_policy': policy, 'material_categories': scene.material_categories,
+                'target_engine': str(target_engine),
                 'geometry_scale': 'assumed', 'inference_is_estimate': True}
     return contract, p1, p2
 
@@ -191,6 +192,8 @@ class StudioLightSceneContract:
             'optional': {
                 'refinement_mode': (['Auto', 'Custom Override'], {'default': 'Auto'}),
                 'custom_pass2_prompt': ('STRING', {'multiline': True, 'default': '', 'dynamicPrompts': False}),
+                # Append only at the end to preserve existing [0..4] widget serialization indices.
+                'target_engine': (['Flux.1', 'SDXL', 'Krea 2'], {'default': 'Flux.1'}),
             }
         }
     RETURN_TYPES = ('STUDIOLIGHT_SCENE_CONTRACT', 'STRING', 'STRING', 'STRING')
@@ -198,8 +201,8 @@ class StudioLightSceneContract:
     FUNCTION = 'build'
     CATEGORY = 'StudioLight/Consistent'
 
-    def build(self, master_prompt, environment, ambient_intent, refinement_mode='Auto', custom_pass2_prompt=''):
-        contract, p1, p2 = scene_profile(master_prompt, environment, ambient_intent)
+    def build(self, master_prompt, environment, ambient_intent, refinement_mode='Auto', custom_pass2_prompt='', target_engine='Flux.1'):
+        contract, p1, p2 = scene_profile(master_prompt, environment, ambient_intent, target_engine=target_engine)
         if refinement_mode == 'Custom Override':
             effective_p2 = custom_pass2_prompt.strip()
             if not effective_p2:
@@ -236,7 +239,101 @@ class StudioLightConsistentComposite:
         return render_consistent(**kwargs)
 
 
+class StudioLightPass2Prompt:
+    """Acyclic downstream Pass 2 prompt assembler for engine-specific refinement conditioning."""
+    STYLE_CHOICES = ('None (Neutral / Product)', 'Portrait (Natural Skin & Film)')
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            'required': {
+                'scene_contract': ('STUDIOLIGHT_SCENE_CONTRACT',),
+                'pass2_scene_prompt': ('STRING', {'forceInput': True}),
+                'detail_style': (list(cls.STYLE_CHOICES), {'default': 'None (Neutral / Product)'}),
+            },
+            'optional': {
+                'lighting_prompt': ('STRING', {'forceInput': True, 'default': ''}),
+                'telemetry': ('STUDIOLIGHT_TELEMETRY',),
+            },
+        }
+
+    RETURN_TYPES = ('STRING', 'STRING')
+    RETURN_NAMES = ('pass2_prompt', 'report')
+    FUNCTION = 'assemble'
+    CATEGORY = 'StudioLight/Consistent'
+
+    def assemble(self, scene_contract, pass2_scene_prompt, detail_style='None (Neutral / Product)',
+                 lighting_prompt='', telemetry=None):
+        if not isinstance(scene_contract, dict) or scene_contract.get('schema_version') != 1:
+            raise ValueError('Expected explicit StudioLight scene contract schema 1')
+        if detail_style not in self.STYLE_CHOICES:
+            raise ValueError(f'Unknown detail_style: {detail_style}')
+
+        contract_engine = str(scene_contract.get('target_engine', 'Flux.1'))
+        refinement_mode = scene_contract.get('refinement_mode', 'Auto')
+        base_prompt = str(pass2_scene_prompt or '').strip()
+
+        tel_engine = None
+        if telemetry is not None:
+            if not isinstance(telemetry, dict):
+                raise ValueError('telemetry must be a STUDIOLIGHT_TELEMETRY dict')
+            tel_engine = telemetry.get('target_engine')
+            if tel_engine is not None and str(tel_engine) != contract_engine:
+                raise ValueError(
+                    f"Engine mismatch: SceneContract expects '{contract_engine}' "
+                    f"but StudioLightRig telemetry reports '{tel_engine}'. Set both nodes to the same target_engine."
+                )
+
+        provenance = 'verified' if tel_engine == contract_engine else 'unverified'
+        opt_cue = str(lighting_prompt or '').strip().strip(' ,.')
+
+        if refinement_mode == 'Custom Override':
+            effective = str(scene_contract.get('effective_pass2_prompt', base_prompt)).strip()
+            report = json.dumps({
+                'target_engine': contract_engine,
+                'refinement_mode': 'Custom Override',
+                'provenance': provenance,
+                'optical_conditioning': 'bypassed_custom_override',
+                'detail_style': detail_style,
+            }, indent=2)
+            return effective, report
+
+        if 'Krea 2' not in contract_engine:
+            report = json.dumps({
+                'target_engine': contract_engine,
+                'refinement_mode': refinement_mode,
+                'provenance': provenance,
+                'optical_conditioning': 'passthrough_v1',
+                'detail_style': detail_style,
+            }, indent=2)
+            return base_prompt, report
+
+        clauses = []
+        if base_prompt:
+            clauses.append(base_prompt.rstrip(' ,.'))
+        if opt_cue:
+            clauses.append(opt_cue)
+        if detail_style == 'Portrait (Natural Skin & Film)':
+            clauses.append('rich natural skin pores, micro-texture, subtle 35mm film grain')
+
+        assembled = ', '.join(clauses)
+        assembled = re.sub(r'\s*,\s*,+', ', ', assembled)
+        assembled = re.sub(r'\s{2,}', ' ', assembled).strip(' ,.')
+
+        report = json.dumps({
+            'target_engine': contract_engine,
+            'refinement_mode': refinement_mode,
+            'lighting_policy': scene_contract.get('lighting_policy', 'RIG_OVERRIDE'),
+            'provenance': provenance,
+            'optical_conditioning': 'connected' if opt_cue else 'absent',
+            'detail_style': detail_style,
+        }, indent=2)
+        return assembled, report
+
+
 NODE_CLASS_MAPPINGS = {'StudioLightSceneContract': StudioLightSceneContract,
-                       'StudioLightConsistentComposite': StudioLightConsistentComposite}
+                       'StudioLightConsistentComposite': StudioLightConsistentComposite,
+                       'StudioLightPass2Prompt': StudioLightPass2Prompt}
 NODE_DISPLAY_NAME_MAPPINGS = {'StudioLightSceneContract': 'StudioLight Scene Contract',
-                              'StudioLightConsistentComposite': 'StudioLight Consistent Relighting'}
+                              'StudioLightConsistentComposite': 'StudioLight Consistent Relighting',
+                              'StudioLightPass2Prompt': 'StudioLight Pass 2 Prompt Assembler'}

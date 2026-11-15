@@ -58,6 +58,16 @@ PASS1_PRESERVE_MOOD_CAPTURE = (
     "balanced shadow depth with clear surface detail"
 )
 
+PASS1_KREA2_OPEN_SHADE_CAPTURE = (
+    "soft even open-shade natural illumination, balanced natural exposure, "
+    "authentic material detail and fine surface texture"
+)
+
+PASS1_KREA2_DARK_PRESERVE_CAPTURE = (
+    "dim natural ambient illumination, preserved dark environmental tone, "
+    "balanced shadow depth with clean visible surface detail"
+)
+
 PASS2_MINIMAL_REFINEMENT = ""
 
 
@@ -352,10 +362,11 @@ def build_pass1_prompt_v2(
     scene: SceneDescription,
     capture_guidance: str = "Neutral Diffuse Reference",
     albedo_suffix: str = "auto",
+    target_engine: str = "Flux.1",
 ) -> str:
     """
     Constructs the Pass 1 prompt:
-    Scene Content + Material Preservations + Neutral Diffuse Reference Capture.
+    Scene Content + Material Preservations + Engine-Adapted Reference Capture.
     Guarantees shadowless, flat base albedo without corrupting clothing or materials.
     """
     text = scene.scene_content
@@ -366,8 +377,13 @@ def build_pass1_prompt_v2(
         if "reflective metallic" not in text.lower():
             mat_preservation = ", with reflective metallic surfaces"
 
-    # Select capture guidance
-    if capture_guidance == "Balanced Studio Capture":
+    # Select capture guidance (engine-aware for Krea 2 Qwen3-VL while keeping Flux/SDXL bit-for-bit intact)
+    if "Krea 2" in str(target_engine):
+        if capture_guidance == "Preserve Environmental Tone":
+            guidance = PASS1_KREA2_DARK_PRESERVE_CAPTURE
+        else:
+            guidance = PASS1_KREA2_OPEN_SHADE_CAPTURE
+    elif capture_guidance == "Balanced Studio Capture":
         guidance = PASS1_BALANCED_STUDIO_CAPTURE
     elif capture_guidance == "Preserve Environmental Tone":
         guidance = PASS1_PRESERVE_MOOD_CAPTURE
