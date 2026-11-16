@@ -199,20 +199,46 @@ class TestKrea2V02(unittest.TestCase):
         self.assertEqual(ov_out, "Custom raw Krea2 prompt only")
 
     def test_krea2_workflows_contract_and_acyclic_dag(self):
-        expected = ["StudioLight_Create_Krea2.json", "StudioLight_Relight_Krea2.json"]
+        expected = [
+            "StudioLight_Create_Krea2.json",
+            "StudioLight_Create_Krea2_Turbo.json",
+            "StudioLight_Relight_Krea2.json",
+            "StudioLight_Relight_Krea2_Turbo.json",
+        ]
         actual = sorted(p.name for p in WORKFLOWS_KREA2.glob("*.json"))
         self.assertEqual(actual, expected)
 
         for name in expected:
             wf = json.loads((WORKFLOWS_KREA2 / name).read_text(encoding="utf-8"))
+            self.assertIn("StudioLight v1.5", wf.get("extra", {}).get("workflow_name", ""))
             nodes = {n["id"]: n for n in wf["nodes"]}
+            links_by_id = {l[0]: l for l in wf["links"]}
             adj = defaultdict(list)
             indeg = {nid: 0 for nid in nodes}
-            for _lid, s_n, _s_s, d_n, _d_s, _t in wf["links"]:
+            for lid, s_n, s_s, d_n, d_s, _t in wf["links"]:
                 self.assertIn(s_n, nodes)
                 self.assertIn(d_n, nodes)
+                self.assertLess(s_s, len(nodes[s_n].get("outputs", [])))
+                self.assertLess(d_s, len(nodes[d_n].get("inputs", [])))
+                self.assertIn(lid, nodes[s_n]["outputs"][s_s].get("links", []) or [])
+                self.assertEqual(nodes[d_n]["inputs"][d_s].get("link"), lid)
                 adj[s_n].append(d_n)
                 indeg[d_n] += 1
+            for n in wf["nodes"]:
+                for inp in n.get("inputs", []):
+                    lid = inp.get("link")
+                    if lid is not None:
+                        self.assertIn(lid, links_by_id)
+                for out in n.get("outputs", []):
+                    for lid in out.get("links", []) or []:
+                        self.assertIn(lid, links_by_id)
+                if "widgets_values_named" in n and isinstance(n.get("widgets_values"), list):
+                    self.assertEqual(
+                        list(n["widgets_values"]),
+                        list(n["widgets_values_named"].values()),
+                        f"{name} node #{n['id']} ({n.get('type')}) widgets_values mismatch",
+                    )
+
             q = deque([nid for nid, deg in indeg.items() if deg == 0])
             seen = 0
             while q:
@@ -231,9 +257,34 @@ class TestKrea2V02(unittest.TestCase):
             p2_neg = nodes[5]["widgets_values"][0].lower()
             self.assertNotIn("blue tint", p2_neg)
             self.assertNotIn("cyan cast", p2_neg)
+
+            lora_nodes = [n for n in wf["nodes"] if n.get("type") == "LoraLoaderModelOnly"]
+            p2 = nodes[25]["widgets_values_named"]
+            self.assertEqual(p2["sampler_name"], "euler")
+            self.assertEqual(p2["scheduler"], "beta")
+            self.assertEqual(p2["denoise"], 0.5)
+            self.assertEqual(p2["cfg"], 1.0)
+            if name.endswith("_Turbo.json"):
+                self.assertEqual(nodes[1]["widgets_values"][0], "krea2_turbo_int8_convrot.safetensors")
+                self.assertEqual(lora_nodes, [], f"{name} must not stack Turbo LoRA on standalone Turbo checkpoint")
+                self.assertEqual(p2["steps"], 10)
+            else:
+                self.assertEqual(nodes[1]["widgets_values"][0], "krea2_raw_int8_convrot.safetensors")
+                expected_loras = 2 if "Create" in name else 1
+                self.assertEqual(len(lora_nodes), expected_loras)
+                self.assertEqual(p2["steps"], 16 if "Create" in name else 14)
+                for ln in lora_nodes:
+                    self.assertEqual(ln["widgets_values_named"]["lora_name"], "krea2_turbo_lora_rank_64_bf16.safetensors")
+
             if "Create" in name:
                 self.assertIn(111, nodes)
                 self.assertIn("harsh directional shadows", nodes[111]["widgets_values"][0].lower())
+                p1 = nodes[11]["widgets_values_named"]
+                self.assertEqual(p1["sampler_name"], "euler")
+                self.assertEqual(p1["scheduler"], "simple")
+                self.assertEqual(p1["cfg"], 1.0)
+                self.assertEqual(p1["end_at_step"], 10000)
+                self.assertEqual(p1["steps"], 10 if name.endswith("_Turbo.json") else 12)
 
 
 if __name__ == "__main__":

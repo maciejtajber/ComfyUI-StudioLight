@@ -1,8 +1,8 @@
 {
   "id": "8cfe85ad-eabb-4a05-8742-8080ebd9d2f5",
   "revision": 1,
-  "last_node_id": 110,
-  "last_link_id": 146,
+  "last_node_id": 112,
+  "last_link_id": 148,
   "nodes": [
     {
       "id": 8,
@@ -171,7 +171,7 @@
           "type": "MODEL",
           "slot_index": 0,
           "links": [
-            85
+            147
           ]
         }
       ],
@@ -1008,13 +1008,13 @@
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "INFO \u2014 Krea 2 Raw",
+      "title": "INFO \u2014 Krea 2 Raw (+ Turbo LoRA Fast Mode)",
       "properties": {},
       "widgets_values": [
-        "# StudioLight \u2014 Krea 2 Raw (Comfy-Org Native)\n## Portrait & Scene Relighting Pipeline (Qwen3-VL + Krea 2 Raw INT8 ConvRot)\n\n### Loaded Stack\n* Diffusion UNET: `krea2_raw_int8_convrot.safetensors` (stock `UNETLoader`, no custom loader / no LoRAs)\n* Text Encoder: `qwen3vl_4b_fp8_scaled.safetensors` (`CLIPLoader`, `type=krea2`)\n* VAE: `qwen_image_vae.safetensors`\n* Surface Normals: `marigold-normals-v1-1` | Albedo De-Light: `marigold-iid-lighting-v1-1`\n* Depth & Masking: `Depth Anything V2` + `BiRefNet-general`\n\n### Calibrated Krea 2 Raw Settings\n1. **No FluxGuidance:** Uses true `CFG` directly on `KSampler`.\n2. **Sampler (`euler / beta`, `52` steps, `CFG 3.2`, `denoise 0.50`):** Runs `26` active steps at `denoise 0.50`; `beta` preserves micro-pores and freckles without plastic smoothing.\n3. **Relighting Mode:** Use `Replace subject light` (`source_preservation 0.00\u20130.20`) for dramatic studio key/fill/rim reshaping on well-lit portraits, or `Add studio light` for dark scenes / subtle fill.\n"
+        "# StudioLight v1.5 \u2014 Krea 2 Raw + Fast Turbo LoRA\n## Portrait & Scene Relighting Pipeline (Qwen3-VL + Krea 2 Raw INT8 ConvRot)\n\n### Loaded Stack\n* Diffusion UNET: `krea2_raw_int8_convrot.safetensors` (`UNETLoader`)\n* Speed LoRA (Required for Default Fast Mode): `krea2_turbo_lora_rank_64_bf16.safetensors` (~30\u201351s warm RTX 3090 diffusion vs ~4\u20138m Pure Raw)\n* Text Encoder: `qwen3vl_4b_fp8_scaled.safetensors` (`CLIPLoader`, `type=krea2`)\n* VAE: `qwen_image_vae.safetensors`\n* Surface Normals: `marigold-normals-v1-1` | Albedo De-Light: `marigold-iid-lighting-v1-1`\n* **Detail Style (`#110`):** Defaults to `Portrait (Natural Skin & Film)`; switch to `None (Neutral / Product)` for products, metals, or architecture.\n\n### Speed vs. Pure Raw Toggle\n1. **Turbo LoRA Default (`~44s` warm RTX 3090):** `0.70` (`14` st, `CFG 1.0`, `euler/beta`, `denoise 0.50`) \u2014 crisp rim + organic micro-freckles.\n2. **Switch to Pure Raw (`~4.3m` Max Fidelity):** Bypass (`Ctrl+B`) the `Turbo LoRA` node and set `steps=52, cfg=3.2, scheduler=beta`.\n3. **Subject Prompt (`#6`) Rule:** Match `#6` to your uploaded image subject (or set a generic phrase like `Editorial fashion photograph.`) to reduce identity & wardrobe drift.\n"
       ],
       "widgets_values_named": {
-        "text": "# StudioLight \u2014 Krea 2 Raw (Comfy-Org Native)\n## Portrait & Scene Relighting Pipeline (Qwen3-VL + Krea 2 Raw INT8 ConvRot)\n\n### Loaded Stack\n* Diffusion UNET: `krea2_raw_int8_convrot.safetensors` (stock `UNETLoader`, no custom loader / no LoRAs)\n* Text Encoder: `qwen3vl_4b_fp8_scaled.safetensors` (`CLIPLoader`, `type=krea2`)\n* VAE: `qwen_image_vae.safetensors`\n* Surface Normals: `marigold-normals-v1-1` | Albedo De-Light: `marigold-iid-lighting-v1-1`\n* Depth & Masking: `Depth Anything V2` + `BiRefNet-general`\n\n### Calibrated Krea 2 Raw Settings\n1. **No FluxGuidance:** Uses true `CFG` directly on `KSampler`.\n2. **Sampler (`euler / beta`, `52` steps, `CFG 3.2`, `denoise 0.50`):** Runs `26` active steps at `denoise 0.50`; `beta` preserves micro-pores and freckles without plastic smoothing.\n3. **Relighting Mode:** Use `Replace subject light` (`source_preservation 0.00\u20130.20`) for dramatic studio key/fill/rim reshaping on well-lit portraits, or `Add studio light` for dark scenes / subtle fill.\n"
+        "text": "# StudioLight v1.5 \u2014 Krea 2 Raw + Fast Turbo LoRA\n## Portrait & Scene Relighting Pipeline (Qwen3-VL + Krea 2 Raw INT8 ConvRot)\n\n### Loaded Stack\n* Diffusion UNET: `krea2_raw_int8_convrot.safetensors` (`UNETLoader`)\n* Speed LoRA (Required for Default Fast Mode): `krea2_turbo_lora_rank_64_bf16.safetensors` (~30\u201351s warm RTX 3090 diffusion vs ~4\u20138m Pure Raw)\n* Text Encoder: `qwen3vl_4b_fp8_scaled.safetensors` (`CLIPLoader`, `type=krea2`)\n* VAE: `qwen_image_vae.safetensors`\n* Surface Normals: `marigold-normals-v1-1` | Albedo De-Light: `marigold-iid-lighting-v1-1`\n* **Detail Style (`#110`):** Defaults to `Portrait (Natural Skin & Film)`; switch to `None (Neutral / Product)` for products, metals, or architecture.\n\n### Speed vs. Pure Raw Toggle\n1. **Turbo LoRA Default (`~44s` warm RTX 3090):** `0.70` (`14` st, `CFG 1.0`, `euler/beta`, `denoise 0.50`) \u2014 crisp rim + organic micro-freckles.\n2. **Switch to Pure Raw (`~4.3m` Max Fidelity):** Bypass (`Ctrl+B`) the `Turbo LoRA` node and set `steps=52, cfg=3.2, scheduler=beta`.\n3. **Subject Prompt (`#6`) Rule:** Match `#6` to your uploaded image subject (or set a generic phrase like `Editorial fashion photograph.`) to reduce identity & wardrobe drift.\n"
       },
       "color": "#df691a",
       "bgcolor": "#cb5506"
@@ -1723,7 +1723,7 @@
           "localized_name": "model",
           "name": "model",
           "type": "MODEL",
-          "link": 85
+          "link": 148
         },
         {
           "localized_name": "positive",
@@ -1817,8 +1817,8 @@
       "widgets_values": [
         424242,
         "fixed",
-        52,
-        3.2,
+        14,
+        1.0,
         "euler",
         "beta",
         0.5
@@ -1826,8 +1826,8 @@
       "widgets_values_named": {
         "seed": 424242,
         "control_after_generate": "fixed",
-        "steps": 52,
-        "cfg": 3.2,
+        "steps": 14,
+        "cfg": 1.0,
         "sampler_name": "euler",
         "scheduler": "beta",
         "denoise": 0.5
@@ -1899,13 +1899,13 @@
       "mode": 0,
       "inputs": [],
       "outputs": [],
-      "title": "Pass 2 KSampler (Krea 2 Raw)",
+      "title": "Pass 2 KSampler (Turbo LoRA / Raw)",
       "properties": {},
       "widgets_values": [
-        "### Pass 2 KSampler (Krea 2 Raw Final Synthesis)\n\n* **52 Steps \u00b7 `euler / beta` \u00b7 `CFG 3.2`:** Runs all `52` denoising steps across `0.50 -> 0.00` (104-step rescaled schedule); `beta` concentrates low-sigma steps so pores and surface detail survive img2img cleanly.\n* **Denoise `0.38 - 0.45`:** Strict physical shadow lock & identity retention for 180-degree relights.\n* **Denoise `0.50` (Default):** Balances 2.5D lit plate fidelity with natural skin subsurface scattering."
+        "### Pass 2 Final Synthesis (Krea 2 Raw + Turbo LoRA)\n\n* **14 Steps (`0.70` LoRA) \u00b7 `euler / beta` \u00b7 `CFG 1.0` \u00b7 `denoise 0.50`:** Preserves rich skin pores, micro-freckles, and clean metallic speculars (~6x\u201310x faster than Pure Raw diffusion on RTX 3090).\n* **Pure Raw Option:** Bypass (`Ctrl+B`) the Pass 2 Turbo LoRA and set `steps=52, cfg=3.2, scheduler=beta` (executes all `52` denoising steps across `0.50 -> 0.00`)."
       ],
       "widgets_values_named": {
-        "text": "### Pass 2 KSampler (Krea 2 Raw Final Synthesis)\n\n* **52 Steps \u00b7 `euler / beta` \u00b7 `CFG 3.2`:** Runs all `52` denoising steps across `0.50 -> 0.00` (104-step rescaled schedule); `beta` concentrates low-sigma steps so pores and surface detail survive img2img cleanly.\n* **Denoise `0.38 - 0.45`:** Strict physical shadow lock & identity retention for 180-degree relights.\n* **Denoise `0.50` (Default):** Balances 2.5D lit plate fidelity with natural skin subsurface scattering."
+        "text": "### Pass 2 Final Synthesis (Krea 2 Raw + Turbo LoRA)\n\n* **14 Steps (`0.70` LoRA) \u00b7 `euler / beta` \u00b7 `CFG 1.0` \u00b7 `denoise 0.50`:** Preserves rich skin pores, micro-freckles, and clean metallic speculars (~6x\u201310x faster than Pure Raw diffusion on RTX 3090).\n* **Pure Raw Option:** Bypass (`Ctrl+B`) the Pass 2 Turbo LoRA and set `steps=52, cfg=3.2, scheduler=beta` (executes all `52` denoising steps across `0.50 -> 0.00`)."
       },
       "color": "#243440",
       "bgcolor": "#10202c"
@@ -1984,10 +1984,10 @@
       "title": "DE-LIGHT - Marigold",
       "properties": {},
       "widgets_values": [
-        "### ENVIRONMENT (Background & Sky Interaction) \n\nAuto: Automatically parses prompt for indoor vs outdoor cues. \n\nOpen: Outdoors (sky, street, beach). Protects sky and horizon from being lit by studio lights. \n\nEnclosed: Indoors/Studio (room, cave, stage). Background receives ambient light and wall falloff. \n\nMixed: Indoor spaces with large windows, terraces, or open doorways.\n\n### AMBIENT INTENT (Base Tone Calibration) \n\nAuto: Detects mood keywords (low-key, dusk vs bright daylight). \n\nBright: Forces Neutral Diffuse Reference (flat, shadowless studio base). \n\nDark: Forces Preserve Environmental Tone (deep blacks and moody ambient base).\n\n### REFINEMENT MODE (Pass 2 Krea 2 Conditioning) \n\nAuto: Strips old conflicting lighting keywords and delivers pure scene content to prevent skin or texture artifacts. \n\nCustom Override: 100% manual control. Sends the text box below verbatim to Qwen3-VL / Krea 2 with zero automatic modifications.\n"
+        "### ENVIRONMENT (Background & Sky Interaction) \n\nAuto: Automatically parses prompt for indoor vs outdoor cues. \n\nOpen: Outdoors (sky, street, beach). Protects sky and horizon from being lit by studio lights. \n\nEnclosed: Indoors/Studio (room, cave, stage). Background receives ambient light and wall falloff. \n\nMixed: Indoor spaces with large windows, terraces, or open doorways.\n\n### AMBIENT INTENT (Base Tone Calibration) \n\nAuto: Detects mood keywords (low-key, dusk vs bright daylight). \n\nBright: Forces Neutral Diffuse Reference (flat, shadowless studio base). \n\nDark: Forces Preserve Environmental Tone (deep blacks and moody ambient base).\n\n### REFINEMENT MODE (Pass 2 Krea 2 Conditioning) \n\nAuto: Strips old conflicting lighting keywords and delivers pure scene content to prevent skin or texture artifacts. \n\nCustom Override: 100% manual control. Sends the text box below verbatim to Qwen3-VL / Krea 2 with zero automatic modifications.\n\n\nSubject Prompt (`#6`) Identity Rule: Qwen3-VL strongly adheres to #6 at denoise 0.50. Always update #6 to match your uploaded LoadImage subject, or enter a neutral phrase like 'Editorial portrait photograph.' to reduce identity & wardrobe drift."
       ],
       "widgets_values_named": {
-        "text": "### ENVIRONMENT (Background & Sky Interaction) \n\nAuto: Automatically parses prompt for indoor vs outdoor cues. \n\nOpen: Outdoors (sky, street, beach). Protects sky and horizon from being lit by studio lights. \n\nEnclosed: Indoors/Studio (room, cave, stage). Background receives ambient light and wall falloff. \n\nMixed: Indoor spaces with large windows, terraces, or open doorways.\n\n### AMBIENT INTENT (Base Tone Calibration) \n\nAuto: Detects mood keywords (low-key, dusk vs bright daylight). \n\nBright: Forces Neutral Diffuse Reference (flat, shadowless studio base). \n\nDark: Forces Preserve Environmental Tone (deep blacks and moody ambient base).\n\n### REFINEMENT MODE (Pass 2 Krea 2 Conditioning) \n\nAuto: Strips old conflicting lighting keywords and delivers pure scene content to prevent skin or texture artifacts. \n\nCustom Override: 100% manual control. Sends the text box below verbatim to Qwen3-VL / Krea 2 with zero automatic modifications.\n"
+        "text": "### ENVIRONMENT (Background & Sky Interaction) \n\nAuto: Automatically parses prompt for indoor vs outdoor cues. \n\nOpen: Outdoors (sky, street, beach). Protects sky and horizon from being lit by studio lights. \n\nEnclosed: Indoors/Studio (room, cave, stage). Background receives ambient light and wall falloff. \n\nMixed: Indoor spaces with large windows, terraces, or open doorways.\n\n### AMBIENT INTENT (Base Tone Calibration) \n\nAuto: Detects mood keywords (low-key, dusk vs bright daylight). \n\nBright: Forces Neutral Diffuse Reference (flat, shadowless studio base). \n\nDark: Forces Preserve Environmental Tone (deep blacks and moody ambient base).\n\n### REFINEMENT MODE (Pass 2 Krea 2 Conditioning) \n\nAuto: Strips old conflicting lighting keywords and delivers pure scene content to prevent skin or texture artifacts. \n\nCustom Override: 100% manual control. Sends the text box below verbatim to Qwen3-VL / Krea 2 with zero automatic modifications.\n\n\nSubject Prompt (`#6`) Identity Rule: Qwen3-VL strongly adheres to #6 at denoise 0.50. Always update #6 to match your uploaded LoadImage subject, or enter a neutral phrase like 'Editorial portrait photograph.' to reduce identity & wardrobe drift."
       },
       "color": "#362844",
       "bgcolor": "#221430"
@@ -2690,6 +2690,72 @@
       },
       "color": "#223",
       "bgcolor": "#335"
+    },
+    {
+      "id": 112,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        -3220,
+        590
+      ],
+      "size": [
+        380,
+        110
+      ],
+      "flags": {},
+      "order": 42,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 147
+        },
+        {
+          "localized_name": "lora_name",
+          "name": "lora_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "lora_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "strength_model",
+          "name": "strength_model",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_model"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MODEL",
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            148
+          ]
+        }
+      ],
+      "title": "Turbo LoRA \u2014 Pass 2 Relight (0.70)",
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "krea2_turbo_lora_rank_64_bf16.safetensors",
+        0.7
+      ],
+      "widgets_values_named": {
+        "lora_name": "krea2_turbo_lora_rank_64_bf16.safetensors",
+        "strength_model": 0.7
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
     }
   ],
   "links": [
@@ -2860,14 +2926,6 @@
       25,
       1,
       "CONDITIONING"
-    ],
-    [
-      85,
-      1,
-      0,
-      25,
-      0,
-      "MODEL"
     ],
     [
       86,
@@ -3060,6 +3118,22 @@
       23,
       1,
       "STRING"
+    ],
+    [
+      147,
+      1,
+      0,
+      112,
+      0,
+      "MODEL"
+    ],
+    [
+      148,
+      112,
+      0,
+      25,
+      0,
+      "MODEL"
     ]
   ],
   "groups": [
@@ -3070,7 +3144,7 @@
         -3240,
         -400,
         820,
-        980
+        1140
       ],
       "color": "#444",
       "flags": {}
@@ -3144,7 +3218,7 @@
       ]
     },
     "frontendVersion": "1.55.18",
-    "workflow_name": "StudioLight Consistent V1 \u2014 GPU Candidate R1"
+    "workflow_name": "StudioLight v1.5 \u2014 Krea 2 Relight (Raw + Turbo LoRA)"
   },
   "version": 0.4
 }

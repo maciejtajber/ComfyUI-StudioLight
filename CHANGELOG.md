@@ -2,6 +2,17 @@
 
 All notable changes to **ComfyUI-StudioLight** are documented in this file.
 
+## [1.5.0] — 2026-11-16 — Krea 2 Raw & Krea 2 Turbo Release
+
+### Added
+- **Four Native Krea 2 Workflows (`workflows_krea2/`):**
+  - `workflows_krea2/StudioLight_Create_Krea2.json` & `workflows_krea2/StudioLight_Relight_Krea2.json`: `Comfy-Org/Krea-2` native stack (`krea2_raw_int8_convrot.safetensors`, `qwen3vl_4b_fp8_scaled.safetensors`, `qwen_image_vae.safetensors`) with `krea2_turbo_lora_rank_64_bf16.safetensors` enabled by default (~6x–10x faster vs. Pure Raw, `Ctrl+B` bypassable back to Pure Raw `52` steps @ `CFG 3.2–3.5`).
+  - `workflows_krea2/StudioLight_Create_Krea2_Turbo.json` & `workflows_krea2/StudioLight_Relight_Krea2_Turbo.json`: standalone distilled Krea 2 Turbo workflows (`krea2_turbo_int8_convrot.safetensors` / `krea2_turbo_fp8`), calibrated at `10` steps, `CFG 1.0`, `euler / beta` Pass 2 (`denoise=0.50`) with no duplicate Turbo LoRA stacking.
+- **`StudioLightPass2Prompt` & Engine-Scoped Qwen3-VL Conditioning (`target_engine: "Krea 2"`):**
+  - Added `target_engine` support across `StudioLightSceneContract`, `StudioLightRig`, `SemanticSceneParser`, and `prompt_synthesizer.py`, preserving exact `v1.0` `FLUX.1` / `SDXL` prompt & regex parity while adapting Pass 1 open-shade daylight wording, split Pass 1 / Pass 2 negative conditioning, and hardware-free Qwen3-VL optical light + surface texture synthesis for Krea 2.
+- **Verification Coverage (`104 / 104` tests passing):**
+  - Added `tests/test_krea2_v02.py` covering `FLUX.1` parity, zero-light preservation, `Dark` ambient preservation, custom override isolation, and acyclic graph / widget parity across all 4 `workflows_krea2/` JSONs.
+
 ## [1.0] — 2026-11-04 — Initial Public Release
 
 ### Added
