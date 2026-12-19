@@ -253,11 +253,23 @@ python3 -m unittest discover -s tests
 
 Upgrading **ComfyUI-StudioLight** to `v1.5.0` is **100% backward-compatible** — custom nodes still default to `target_engine: "Flux.1"` and all `workflows/` graphs remain untouched. Because **FLUX.1 / Krea 1** (`T5-XXL + CLIP-L`) and **Krea 2** (`Qwen3-VL + qwen_image_vae`) are incompatible diffusion architectures, each model family has its own workflow folder:
 
-| Your Checkpoint | Folder | Workflow File(s) | Key Stack & Defaults |
-|---|---|---|---|
-| **`Krea 2 Turbo`** *(Recommended)* | `workflows_krea2/` | `StudioLight_Krea2_Turbo.json` | Unified Relight/Create switch · `14/14` steps · `CFG 1.0` · `denoise 0.65` · `Krea2Edit` Identity Lock (`ref_boost 1.15`) |
-| **`Krea 2 Raw`** | `workflows_krea2/` | `StudioLight_Krea2_Raw.json` | Same Krea 2 studio + Pass 2 Turbo LoRA + optional `Ctrl+B` bypass on Pass 1 Turbo LoRA (`50–52` steps @ `CFG 3.5`) |
-| **`FLUX.1 [dev]` / `FLUX.1 Krea [dev]`** | `workflows/` | `StudioLight_Create.json` / `StudioLight_Relight.json` | `T5-XXL + CLIP-L` · `ae.safetensors` · `target_engine: Flux.1` · Pass 2 `denoise 0.35–0.55` |
+```text
+┌──────────────────────┬─────────────────────────────────┬───────────────────────────────────┐
+│ CHECKPOINT           │ WORKFLOW                        │ KEY STACK & DEFAULTS              │
+├──────────────────────┼─────────────────────────────────┼───────────────────────────────────┤
+│ Krea 2 Turbo         │ workflows_krea2/                │ Unified Relight / Create switch.  │
+│ (Recommended)        │ StudioLight_Krea2_Turbo.json    │ 14/14 steps, CFG 1.0, denoise     │
+│                      │                                 │ 0.65, Krea2Edit (ref_boost 1.15). │
+├──────────────────────┼─────────────────────────────────┼───────────────────────────────────┤
+│ Krea 2 Raw           │ workflows_krea2/                │ Same studio + Pass 2 Turbo LoRA.  │
+│                      │ StudioLight_Krea2_Raw.json      │ Optional Ctrl+B bypass on Pass 1  │
+│                      │                                 │ LoRA (50–52 steps @ CFG 3.5).     │
+├──────────────────────┼─────────────────────────────────┼───────────────────────────────────┤
+│ FLUX.1 [dev] /       │ workflows/                      │ T5-XXL + CLIP-L, ae.safetensors.  │
+│ FLUX.1 Krea [dev]    │ StudioLight_Create.json         │ target_engine: Flux.1, Pass 2     │
+│                      │ StudioLight_Relight.json        │ denoise 0.35–0.55.                │
+└──────────────────────┴─────────────────────────────────┴───────────────────────────────────┘
+```
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────────────────────┐
@@ -301,10 +313,21 @@ Fixed-image relighting pipeline. Start from a photograph or render, estimate sur
 #### Unified Krea 2 Turbo & Raw Studios (`workflows_krea2/`)
 Two unified, 9-group dual-mode graphs (`target_engine: "Krea 2"`, `qwen3vl_4b_fp8_scaled.safetensors`, `qwen_image_vae.safetensors`, `ComfyUI-Krea2Edit`). Flip the top-left **`STUDIO MODE SWITCH`** (`💡 RELIGHT IMAGE | ✨ CREATE FROM PROMPT`) to auto-mute the unused upstream branch in `0s`:
 
-| Workflow | Backbone | Default Recipe | Notes |
-|---|---|---|---|
-| `workflows_krea2/StudioLight_Krea2_Turbo.json` | `krea2_turbo_int8_convrot` | P1 `14st` + P2 `14st`, `CFG 1.0`, `euler/simple`, **`denoise 0.65`**, `ref_boost 1.15` | Hero fast studio · `Add studio light` · `Cinematic Film Noir` · `None (Neutral / Product)` |
-| `workflows_krea2/StudioLight_Krea2_Raw.json` | `krea2_raw_int8_convrot` + Turbo LoRA | P1 `14st` + P2 `14st`, `CFG 1.0`, `euler/simple`, **`denoise 0.65`**, `ref_boost 1.15` | Bypass `Turbo LoRA — Pass 1` (`Ctrl+B`) + `50–52` steps @ `CFG 3.5` for pure undistilled Pass 1 |
+```text
+┌──────────────────────────────┬──────────────────────────┬──────────────────────────────────┐
+│ WORKFLOW & BACKBONE          │ DEFAULT RECIPE           │ NOTES & DEFAULTS                 │
+├──────────────────────────────┼──────────────────────────┼──────────────────────────────────┤
+│ StudioLight_Krea2_Turbo.json │ P1 14st + P2 14st        │ Hero fast dual-mode studio.      │
+│ krea2_turbo_int8_convrot     │ CFG 1.0 · euler/simple   │ Op: Add studio light.            │
+│                              │ denoise 0.65             │ Rig: Cinematic Film Noir.        │
+│                              │ ref_boost 1.15           │ Style: None (Neutral / Product). │
+├──────────────────────────────┼──────────────────────────┼──────────────────────────────────┤
+│ StudioLight_Krea2_Raw.json   │ P1 14st + P2 14st        │ Same defaults as Turbo.          │
+│ krea2_raw_int8_convrot       │ CFG 1.0 · euler/simple   │ Bypass Turbo LoRA — Pass 1       │
+│ + Turbo LoRA                 │ denoise 0.65             │ (Ctrl+B) + 50–52 steps @ CFG 3.5 │
+│                              │ ref_boost 1.15           │ for pure undistilled Pass 1.     │
+└──────────────────────────────┴──────────────────────────┴──────────────────────────────────┘
+```
 
 <div align="center">
   <a href="assets/workflow_krea2_turbo_v15.webp">
