@@ -162,13 +162,38 @@ def render_consistent(source, diffuse_base, telemetry, scene_contract,
     diffuse = base * images['surface_direct_diffuse'] * strength * receiver
     specular = images['surface_direct_specular'] * (spec_strength / .25) * strength * receiver
     ambient = base * images['surface_ambient_rgb'] * receiver
-    scene = source_linear if operation == 'Add studio light' else source_linear * (1-subject + preservation*subject)
-    hdr = scene + diffuse + specular + ambient
+    env_fill = torch.zeros_like(ambient)
+    if operation == 'Add studio light':
+        scene = source_linear
+    else:
+        scene = source_linear * (1 - subject + preservation * subject)
+        # Match replaced subject ambient bounce to the unmasked non-sky scene floor so
+        # bright subjects in lit rooms are not darkened below the surrounding room bounce.
+        if preservation < 1.0:
+            bg_mask = ((1 - subject) * (1 - protected))[..., 0] > 0.5
+            bg_lum = (0.2126 * source_linear[..., 0] + 0.7152 * source_linear[..., 1] + 0.0722 * source_linear[..., 2])
+            dark_intent = scene_contract.get('ambient_intent') == 'Dark'
+            fill_cap = 0.04 if dark_intent else 0.35
+            rig_amb_lum = (0.2126 * images['surface_ambient_rgb'][..., 0]
+                           + 0.7152 * images['surface_ambient_rgb'][..., 1]
+                           + 0.0722 * images['surface_ambient_rgb'][..., 2])
+            for b in range(batch):
+                bg_vals = bg_lum[b][bg_mask[b]]
+                if int(bg_vals.numel()) >= 16:
+                    stride = max(1, int(bg_vals.numel()) // 16384)
+                    sampled = bg_vals[::stride]
+                    k = max(1, min(int(sampled.numel()), int(round(0.25 * int(sampled.numel())))))
+                    bg_floor = float(torch.kthvalue(sampled, k).values.item())
+                    target_fill = min(max(bg_floor, 0.0), fill_cap)
+                    extra = (target_fill - rig_amb_lum[b : b + 1]).clamp_min(0.0).unsqueeze(-1)
+                    env_fill[b : b + 1] = base[b : b + 1] * extra * (1.0 - preservation) * subject[b : b + 1] * receiver[b : b + 1]
+    hdr = scene + diffuse + specular + ambient + env_fill
     if not torch.isfinite(hdr).all():
         raise ValueError('Relighting overflowed; lower HDR light values or exposure')
     passes = {'schema_version': 1, 'color_space': 'linear_RGB', 'units': 'relative_display_linear',
               'source_scene': scene, 'new_diffuse': diffuse, 'new_specular': specular,
-              'new_ambient': ambient, 'combined': hdr, 'receiver_mask': receiver, 'protected_background': protected,
+              'new_ambient': ambient, 'new_env_fill': env_fill, 'combined': hdr,
+              'receiver_mask': receiver, 'protected_background': protected,
               'operation': operation, 'geometry_scale': 'assumed'}
     if operation == 'Replace subject light' and preservation > 0:
         warnings.append('Source preservation retains old subject lighting/reflections as well as practicals; it is not emitter detection.')
@@ -176,6 +201,7 @@ def render_consistent(source, diffuse_base, telemetry, scene_contract,
         warnings.append('Subject practicals/spill may be removed at source_preservation=0.')
     report = json.dumps({'contract': 1, 'operation': operation, 'environment': env,
                          'practicals_preserved_by': 'original scene appearance' if operation == 'Add studio light' else 'source_preservation',
+                         'env_fill_mean': round(float(env_fill.mean().item()), 6),
                          'warnings': warnings, 'visual_gpu_acceptance': 'pending'}, indent=2)
     return encode_display(hdr, scene), encode_display(diffuse), encode_display(specular), protected[..., 0], passes, report
 
@@ -314,7 +340,7 @@ class StudioLightPass2Prompt:
         if opt_cue:
             clauses.append(opt_cue)
         if detail_style == 'Portrait (Natural Skin & Film)':
-            clauses.append('rich natural skin pores, micro-freckles, subtle 35mm film grain')
+            clauses.append('natural skin texture, subtle 35mm film grain')
 
         assembled = ', '.join(clauses)
         assembled = re.sub(r'\.\s*,', ', ', assembled)

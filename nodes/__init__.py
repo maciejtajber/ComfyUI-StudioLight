@@ -31,6 +31,10 @@ from .consistent_relighting import NODE_CLASS_MAPPINGS as _cr_map, NODE_DISPLAY_
 NODE_CLASS_MAPPINGS.update(_cr_map)
 NODE_DISPLAY_NAME_MAPPINGS.update(_cr_disp)
 
+from .source_select import NODE_CLASS_MAPPINGS as _ss_map, NODE_DISPLAY_NAME_MAPPINGS as _ss_disp
+NODE_CLASS_MAPPINGS.update(_ss_map)
+NODE_DISPLAY_NAME_MAPPINGS.update(_ss_disp)
+
 try:
     from .marigold_delight import NODE_CLASS_MAPPINGS as _md_map, NODE_DISPLAY_NAME_MAPPINGS as _md_disp
     NODE_CLASS_MAPPINGS.update(_md_map)

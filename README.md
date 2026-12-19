@@ -15,7 +15,7 @@
   <a href="#4-ready-to-run-workflows"><img src="https://img.shields.io/badge/FLUX.1_%C2%B7_Krea_2_Raw_%2F_Turbo-1f2328?style=flat&labelColor=555555" alt="FLUX.1 & Krea 2 Raw / Turbo" /></a>
   <a href="#1-installation"><img src="https://img.shields.io/badge/PyTorch-2.0%2B_CUDA_%2F_MPS-1f2328?style=flat&logo=pytorch&logoColor=white&labelColor=555555" alt="PyTorch 2.0+ CUDA / MPS" /></a>
   <a href="#1-installation"><img src="https://img.shields.io/badge/python-3.10%2B-1f2328?style=flat&logo=python&logoColor=white&labelColor=555555" alt="Python 3.10+" /></a>
-  <a href="#3-verification-suite"><img src="https://img.shields.io/badge/tests-104_%2F_104_passing-2ea44f?style=flat&labelColor=555555" alt="Tests 104/104 Passing" /></a>
+  <a href="#3-verification-suite"><img src="https://img.shields.io/badge/tests-107_%2F_107_passing-2ea44f?style=flat&labelColor=555555" alt="Tests 107/107 Passing" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-99080a?style=flat&labelColor=555555" alt="License MIT" /></a>
 </p>
 
@@ -225,36 +225,50 @@ pip install -r ComfyUI-StudioLight/requirements.txt
 * **Intrinsic Albedo:** `Marigold De-Light` (`prs-eth/marigold-iid-lighting-v1-1`, bundled).
 * **Subject Masking:** Install `comfyui-rmbg` (`BiRefNet-general`).
 * **Optional Diffusion Refinement (FLUX.1):** `flux1-dev.safetensors` or `flux1-krea-dev.safetensors` (`models/diffusion_models/`), plus `ae.safetensors` (`models/vae/`), `t5xxl_fp16.safetensors` & `clip_l.safetensors` (`models/clip/`).
-* **Optional Diffusion Refinement (Krea 2 Raw & Turbo — requires ComfyUI `>= v0.26.0` with native `CLIPLoader type=krea2`; tested on `ComfyUI v0.45.0`):**
-  * **Models (`Comfy-Org/Krea-2` & `Aitrepreneur/FLX` on Hugging Face):**
-    * Raw UNET (`models/diffusion_models/`): `krea2_raw_int8_convrot.safetensors`
-    * Standalone Turbo UNET (`models/diffusion_models/`): `krea2_turbo_int8_convrot.safetensors` (or `krea2_turbo_fp8.safetensors` / `krea2_turbo_fp8_scaled.safetensors`)
-    * Required for default fast Raw workflows (`models/loras/`): `krea2_turbo_lora_rank_64_bf16.safetensors`
-    * Text Encoder (`models/text_encoders/`): `qwen3vl_4b_fp8_scaled.safetensors`
+* **Optional Diffusion Refinement (Krea 2 Turbo & Raw — requires ComfyUI `>= v0.26.0` with native `CLIPLoader type=krea2`):**
+  * **Checkpoints & Encoders (`Comfy-Org/Krea-2` on Hugging Face):**
+    * Turbo UNET (`models/diffusion_models/`): `krea2_turbo_int8_convrot.safetensors`
+    * Raw UNET (`models/diffusion_models/`): `krea2_raw_int8_convrot.safetensors` *(plus `krea2_turbo_lora_rank_64_bf16.safetensors` in `models/loras/` for Pass 2 & optional Pass 1 acceleration)*
+    * Text Encoder (`models/text_encoders/`): `qwen3vl_4b_fp8_scaled.safetensors` (`type=krea2`)
     * VAE (`models/vae/`): `qwen_image_vae.safetensors`
+  * **Identity Lock (Required for `workflows_krea2/`):**
+    * Custom Node: [`ComfyUI-Krea2Edit`](https://github.com/lbouaraba/comfyui-krea2edit) (`Krea2EditGroundedEncode` + `Krea2EditModelPatch`)
+    * LoRA (`models/loras/`): `krea2_identity_edit_v1_2_r128.safetensors`
+  * **Optional TAESD Live Previews:** `lighttaew2_1.safetensors` inside `ComfyUI/models/vae_approx/` (launch with `--preview-method taesd`; clickable install snippet included inside `#41 INFO`).
   * **Krea 2 Operating Rules:**
-    * Set **`StudioLightPass2Prompt` (`#110`) → `detail_style`** to **`None (Neutral / Product)`** for non-portrait products, metals, Ceramic/stone, or interiors (all four graphs default to `Portrait (Natural Skin & Film)`).
-    * **LoRA Compatibility Note:** Native `Comfy-Org` `Krea2` loaders do **not** map legacy `base_model.model.txtfusion.*` / `txtmlp.*` Diffusers LoRA keys (e.g. legacy `krea2_realism_lora.safetensors` logs `lora key not loaded`). Only use native Comfy-Org Krea 2 LoRAs such as `krea2_turbo_lora_rank_64_bf16.safetensors`.
+    * **Pass 2 Uses Turbo + Identity Lock:** Both `StudioLight_Krea2_Turbo.json` and `StudioLight_Krea2_Raw.json` run Pass 2 at `14` steps, `CFG 1.0`, `euler / simple`, `denoise = 0.65`, `ref_boost = 1.15`. Bump to `16` steps if you want a slight extra touch of detail at longer render time.
+    * **Distinct Seeds Required:** Keep Pass 1 (`424242`) and Pass 2 (`42`) on different seeds in `CREATE FROM PROMPT` — sharing the same seed triggers speckle resonance under `Krea2Edit`.
+    * **`INT8 ConvRot` Stability:** If SageAttention returns `NaN` Pass 1 decoded frames, launch ComfyUI with `--use-pytorch-cross-attention`.
+    * **`StudioLightPass2Prompt` (`#110`) → `detail_style`** defaults to **`None (Neutral / Product)`** across both workflows (switch to `Portrait (Natural Skin & Film)` only when you want subtle skin texture & film grain).
 
 ### 3. Verification Suite
 ```bash
 python3 -m unittest discover -s tests
 ```
-*(104 / 104 automated unit, photometric, and workflow contract tests passing).*
+*(107 / 107 automated unit, photometric, and workflow contract tests passing).*
 
 ### 4. Ready-to-Run Workflows
+
+#### Which Workflow Do I Open? (One Engine · Two Model Tracks)
+
+Upgrading **ComfyUI-StudioLight** to `v1.5.0` is **100% backward-compatible** — custom nodes still default to `target_engine: "Flux.1"` and all `workflows/` graphs remain untouched. Because **FLUX.1 / Krea 1** (`T5-XXL + CLIP-L`) and **Krea 2** (`Qwen3-VL + qwen_image_vae`) are incompatible diffusion architectures, each model family has its own workflow folder:
+
+| Your Checkpoint | Folder | Workflow File(s) | Key Stack & Defaults |
+|---|---|---|---|
+| **`Krea 2 Turbo`** *(Recommended)* | `workflows_krea2/` | `StudioLight_Krea2_Turbo.json` | Unified Relight/Create switch · `14/14` steps · `CFG 1.0` · `denoise 0.65` · `Krea2Edit` Identity Lock (`ref_boost 1.15`) |
+| **`Krea 2 Raw`** | `workflows_krea2/` | `StudioLight_Krea2_Raw.json` | Same Krea 2 studio + Pass 2 Turbo LoRA + optional `Ctrl+B` bypass on Pass 1 Turbo LoRA (`50–52` steps @ `CFG 3.5`) |
+| **`FLUX.1 [dev]` / `FLUX.1 Krea [dev]`** | `workflows/` | `StudioLight_Create.json` / `StudioLight_Relight.json` | `T5-XXL + CLIP-L` · `ae.safetensors` · `target_engine: Flux.1` · Pass 2 `denoise 0.35–0.55` |
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────────────────────────┐
 │                               STUDIOLIGHT WORKFLOW TOPOLOGY                                │
 ├────────────────────────┬─────────────────────────────┬─────────────────────────────────────┤
-│ 1. INGESTION & DEPTH   │ 2. PHYSICAL 3D RIG          │ 3. CONSISTENT COMPOSITOR & OUTPUT   │
+│ 1. MODE & SOURCE       │ 2. PHYSICAL 3D RIG          │ 3. COMPOSITOR & IDENTITY-LOCKED P2  │
 ├────────────────────────┼─────────────────────────────┼─────────────────────────────────────┤
-│ • Fixed Photo / Draft  │ • Key / Fill / Rim Stands   │ • Direct Relit Proxy                │
-│ • Marigold Normals     │ • Octa / Dish / Flash       │ • Pure Additive Mode (Schema 1)     │
-│ • Depth Anything V2    │ • Kelvin Blackbody (CCT)    │ • Controlled Subject Replacement    │
-│ • Marigold IID Albedo  │ • 3D Shadow Raymarching     │ • (Optional) FLUX Refinement        │
-│ • BiRefNet Mask        │ • Full-Surface Telemetry    │   (Denoise 0.35–0.55)               │
+│ • Mode Switch (0s)     │ • Key / Fill / Rim Stands   │ • Direct Relit Proxy Preview        │
+│   Relight ↔ Create     │ • 6 Area Emitter Apertures  │ • Add (Default) / Replace (Floor)   │
+│ • Normals / Depth /    │ • Kelvin Blackbody (CCT)    │ • FLUX.1 (Denoise 0.35–0.55)        │
+│   DeLight / BiRefNet   │ • 3D Shadow Raymarching     │ • Krea 2 + Krea2Edit (0.64–0.70)    │
 └────────────────────────┴─────────────────────────────┴─────────────────────────────────────┘
 ```
 
@@ -284,15 +298,39 @@ Fixed-image relighting pipeline. Start from a photograph or render, estimate sur
 
 <br>
 
-#### Krea 2 Raw & Turbo Workflows (`workflows_krea2/`)
-Dedicated native Comfy-Org Krea 2 graphs sharing the exact Zone A–F StudioLight topology (`target_engine: "Krea 2"`, `qwen3vl_4b_fp8_scaled.safetensors`, `qwen_image_vae.safetensors`). Warm-VRAM diffusion timings below were measured at `1024×1024` on an RTX 3090 (full cold/disk-reloading E2E runs including `Marigold`, `DepthAnythingV2`, and `BiRefNet` run ~139–209s):
+#### Unified Krea 2 Turbo & Raw Studios (`workflows_krea2/`)
+Two unified, 9-group dual-mode graphs (`target_engine: "Krea 2"`, `qwen3vl_4b_fp8_scaled.safetensors`, `qwen_image_vae.safetensors`, `ComfyUI-Krea2Edit`). Flip the top-left **`STUDIO MODE SWITCH`** (`💡 RELIGHT IMAGE | ✨ CREATE FROM PROMPT`) to auto-mute the unused upstream branch in `0s`:
 
-| Workflow | Backbone | Speed Preset | Notes |
+| Workflow | Backbone | Default Recipe | Notes |
 |---|---|---|---|
-| `workflows_krea2/StudioLight_Create_Krea2.json` | `krea2_raw_int8_convrot` + `krea2_turbo_lora_rank_64_bf16` | **Fast Default (~51s warm diffusion):** P1 `12st` (`0.85`, `end_at_step=10000`), P2 `16st` (`0.65`), `CFG 1.0` | Requires `krea2_turbo_lora_rank_64_bf16.safetensors` unless bypassed; for Pure Raw max fidelity, bypass (`Ctrl+B`) both Turbo LoRA nodes and set P1 `steps=52, end_at_step=52 (or 10000), CFG=3.5, scheduler=beta` and P2 `steps=52, CFG=3.2, scheduler=beta` |
-| `workflows_krea2/StudioLight_Relight_Krea2.json` | `krea2_raw_int8_convrot` + `krea2_turbo_lora_rank_64_bf16` | **Fast Default (~44s warm diffusion):** P2 `14st` (`0.70`), `CFG 1.0`, `euler/beta` | Always match Subject Prompt (`#6`) to your `LoadImage` subject (or use a neutral phrase) to reduce identity/wardrobe drift |
-| `workflows_krea2/StudioLight_Create_Krea2_Turbo.json` | Standalone `krea2_turbo_int8_convrot` / `krea2_turbo_fp8` | **Distilled Turbo:** P1 `10st`, P2 `10st`, `CFG 1.0` | Zero LoRA needed; do **not** stack `krea2_turbo_lora` onto a Turbo checkpoint |
-| `workflows_krea2/StudioLight_Relight_Krea2_Turbo.json` | Standalone `krea2_turbo_int8_convrot` / `krea2_turbo_fp8` | **Sub-30s Warm Relight (~30s warm diffusion):** P2 `10st`, `CFG 1.0`, `euler/beta` | Zero LoRA needed; keep `#6` aligned with your uploaded photo and switch `#110` to `None` for non-portraits |
+| `workflows_krea2/StudioLight_Krea2_Turbo.json` | `krea2_turbo_int8_convrot` | P1 `14st` + P2 `14st`, `CFG 1.0`, `euler/simple`, **`denoise 0.65`**, `ref_boost 1.15` | Hero fast studio · `Add studio light` · `Cinematic Film Noir` · `None (Neutral / Product)` |
+| `workflows_krea2/StudioLight_Krea2_Raw.json` | `krea2_raw_int8_convrot` + Turbo LoRA | P1 `14st` + P2 `14st`, `CFG 1.0`, `euler/simple`, **`denoise 0.65`**, `ref_boost 1.15` | Bypass `Turbo LoRA — Pass 1` (`Ctrl+B`) + `50–52` steps @ `CFG 3.5` for pure undistilled Pass 1 |
+
+<div align="center">
+  <a href="assets/workflow_krea2_turbo_v15.webp">
+    <img src="assets/workflow_krea2_turbo_v15.webp" alt="StudioLight v1.5 Unified Krea 2 Turbo Workflow Canvas" width="100%" />
+  </a>
+  <br>
+  <sub><b>StudioLight v1.5 — Krea 2 Turbo Unified Canvas (5K):</b> Mode Switch (`💡 RELIGHT IMAGE | ✨ CREATE FROM PROMPT`) ➔ De-Light / Normals / Depth / BiRefNet ➔ StudioLight Rig & VFX Probes ➔ Identity-Locked Pass 2. <i>(Click image to inspect in full 5120×2363 resolution)</i>.</sub>
+</div>
+
+<br>
+
+<div align="center">
+  <a href="assets/workflow_krea2_raw_v15.webp">
+    <img src="assets/workflow_krea2_raw_v15.webp" alt="StudioLight v1.5 Unified Krea 2 Raw Workflow Canvas" width="100%" />
+  </a>
+  <br>
+  <sub><b>StudioLight v1.5 — Krea 2 Raw Unified Canvas (5K):</b> Adds optional `Turbo LoRA — Pass 1` (`Ctrl+B` bypass for pure undistilled `CFG 3.5` Pass 1) and mandatory `Turbo LoRA — Pass 2 Relight`. <i>(Click image to inspect in full 5120×2363 resolution)</i>.</sub>
+</div>
+
+<br>
+
+> [!IMPORTANT]
+> **Engineering Notes: Adapting StudioLight from FLUX.1 / Krea 1 (`v1.0`) to Krea 2 (`v1.5`)**
+> * **Solving the Denoise Smoothing-vs-Drift Tradeoff:** `FLUX.1` refines our 3D lit proxy gently at `denoise 0.35–0.50` without drifting identity. `Krea 2` distributes shape and detail differently across steps: below `0.60`, outputs turn **plastic, comic-like, and over-contrasted**. Pushing into **`denoise 0.64–0.70` (`euler / simple`)** recovers photoreal micro-detail—but shifts identity during heavy relights. Integrating **`ComfyUI-Krea2Edit`** (`Krea2EditGroundedEncode` + `Krea2EditModelPatch`, **`ref_boost = 1.15`**, dial `0.65–0.95` for extreme Noir swings) locks identity while keeping natural skin and fabric texture.
+> * **Narrow Denoise Window & Runtime:** Unlike `FLUX.1`, `Krea 2` is sensitive to small denoise shifts—dark and bright plates react differently, so small tweaks between `0.65` and `0.70` matter. Default is **`14` steps** (`14/14`) for balanced speed; bump to `16` for slightly finer detail, while pure Raw Pass 1 (`Ctrl+B`) takes longer.
+> * **Seeds, Ambient Floor & Attention:** Keep Pass 1 (`424242`) and Pass 2 (`42`) on **different seeds** (same-seed correlation with `Krea2Edit` causes bright speckles on dark fabrics). `Replace subject light` anchors subject fill to the `25th`-percentile unmasked non-sky luminance (`0.35` bright / `0.04` Dark Noir). If `krea2_*_int8_convrot` yields `NaN` Pass 1 frames under SageAttention, launch with `--use-pytorch-cross-attention`.
 
 ---
 
@@ -371,10 +409,10 @@ V1 includes fixed-image relighting, additive and subject-replacement modes, Mari
 │                              │                    │ VAE input.                             │
 │ Optional FLUX Krea Polish    │ Shipped in v1.0    │ Decoupled Pass 2 micro-texture polish. │
 ├──────────────────────────────┼────────────────────┼────────────────────────────────────────┤
-│ Krea 2 Raw & Turbo Support   │ Shipped in v1.5    │ Qwen3-VL prompt synthesis, engine-     │
-│                              │                    │ scoped parser, 4 native workflows.     │
-│ Broader Model Support        │ Ongoing            │ Validate additional DiT/VLM model      │
-│                              │                    │ families beyond FLUX.1 and Krea 2.     │
+│ Krea 2 Raw & Turbo Studio    │ Shipped in v1.5    │ Mode Switch, Krea2Edit Identity Lock,  │
+│                              │                    │ Qwen3-VL cues, 2 unified workflows.    │
+│ FLUX.2 & Qwen-Image 2.1      │ Next Engine Target │ Per-engine denoise, CFG & VLM pass     │
+│                              │                    │ calibration before workflow release.   │
 ├──────────────────────────────┼────────────────────┼────────────────────────────────────────┤
 │ Temporal Light Keyframing    │ Research Horizon   │ C-stand interpolation for video.       │
 │ Video Attention Integration  │ Research Horizon   │ 32-bit linear plates into Wan / LTX.   │
@@ -401,5 +439,5 @@ These are development directions, not scheduled release commitments.
 ## License & Credits
 
 * **Code & Shaders:** [MIT License](LICENSE). Created by **Maciej Tajber** // **METAMATERIAL** Applied VFX Systems.
-* **Upstream Model Licenses (Downloaded Separately on First Use):** Marigold Normals v1-1 & IID Lighting v1-1 weights (`CreativeML Open RAIL++-M`), Depth Anything V2 Small `ViT-S` (`Apache-2.0`), BiRefNet-general (`MIT`), and FLUX.1 [dev] / FLUX.1 Krea [dev] (`FLUX.1-dev Non-Commercial License`; commercial use of generated outputs permitted under BFL license terms).
-* **Ecosystem Credits:** Built on the open research of the ComfyUI, Depth Anything V2, Marigold, BiRefNet, and FLUX communities.
+* **Upstream Model Licenses (Downloaded Separately on First Use):** Marigold Normals v1-1 & IID Lighting v1-1 weights (`CreativeML Open RAIL++-M`), Depth Anything V2 Small `ViT-S` (`Apache-2.0`), BiRefNet-general (`MIT`), FLUX.1 [dev] / FLUX.1 Krea [dev] (`FLUX.1-dev Non-Commercial License`; commercial use of generated outputs permitted under BFL license terms), `Comfy-Org/Krea-2` weights, and `ComfyUI-Krea2Edit` / `krea2_identity_edit_v1_2_r128`.
+* **Ecosystem Credits:** Built on the open research of the ComfyUI, Depth Anything V2, Marigold, BiRefNet, FLUX, Krea 2, and ComfyUI-Krea2Edit communities.

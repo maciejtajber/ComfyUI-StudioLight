@@ -3,12 +3,15 @@ import json
 import unittest
 from collections import defaultdict, deque
 from pathlib import Path
+import torch
 
 from nodes.studio_light import StudioLightRig
+from nodes.source_select import StudioLightModeSwitch, StudioLightSourceSelect
 from nodes.prompt_synthesizer import synthesize_high_signal_prompt
 from nodes.consistent_relighting import (
     StudioLightSceneContract,
     StudioLightPass2Prompt,
+    render_consistent,
     scene_profile,
 )
 from nodes.semantic_parser import PASS1_KREA2_DARK_PRESERVE_CAPTURE, PASS1_KREA2_OPEN_SHADE_CAPTURE
@@ -161,6 +164,24 @@ class TestKrea2V02(unittest.TestCase):
         self.assertNotIn("35mm", prod_out.lower())
         self.assertEqual(json.loads(prod_rep)["provenance"], "verified")
 
+        # Portrait (Natural Skin & Film) adds natural skin texture & subtle film grain, never forced freckles
+        port_contract, _pp1, pp2_scene, _ = sc.build(
+            master_prompt="Editorial portrait of a woman",
+            environment="Auto",
+            ambient_intent="Auto",
+            refinement_mode="Auto",
+            target_engine="Krea 2",
+        )
+        port_out, _ = assembler.assemble(
+            port_contract,
+            pp2_scene,
+            detail_style="Portrait (Natural Skin & Film)",
+            lighting_prompt="5600K key light from the right",
+            telemetry={"target_engine": "Krea 2"},
+        )
+        self.assertIn("natural skin texture", port_out.lower())
+        self.assertNotIn("freckle", port_out.lower())
+
         # Absent lighting + absent telemetry succeeds honestly as unverified/absent
         absent_out, absent_rep = assembler.assemble(
             contract, p2_scene, detail_style="None (Neutral / Product)"
@@ -198,12 +219,52 @@ class TestKrea2V02(unittest.TestCase):
         )
         self.assertEqual(ov_out, "Custom raw Krea2 prompt only")
 
+    def test_source_select_lazy_contract(self):
+        import nodes as pkg_nodes
+
+        self.assertIn("StudioLightModeSwitch", pkg_nodes.NODE_CLASS_MAPPINGS)
+        self.assertIn("StudioLightSourceSelect", pkg_nodes.NODE_CLASS_MAPPINGS)
+        schema = StudioLightSourceSelect.INPUT_TYPES()
+        self.assertEqual(schema["optional"]["created_plate"][1], {"lazy": True})
+        self.assertEqual(schema["optional"]["loaded_image"][1], {"lazy": True})
+
+        sw = StudioLightModeSwitch()
+        self.assertEqual(sw.get_mode("💡 RELIGHT IMAGE"), ("💡 RELIGHT IMAGE",))
+        self.assertEqual(sw.get_mode("✨ CREATE FROM PROMPT"), ("✨ CREATE FROM PROMPT",))
+
+        sel = StudioLightSourceSelect()
+        img_create = torch.ones((1, 8, 8, 3))
+        img_load = torch.zeros((1, 8, 8, 3))
+
+        # Lazy status requests only the active branch
+        self.assertEqual(sel.check_lazy_status("💡 RELIGHT IMAGE"), ["loaded_image"])
+        self.assertEqual(sel.check_lazy_status("💡 RELIGHT IMAGE", loaded_image=img_load), [])
+        self.assertEqual(sel.check_lazy_status("✨ CREATE FROM PROMPT"), ["created_plate"])
+        self.assertEqual(sel.check_lazy_status("✨ CREATE FROM PROMPT", created_plate=img_create), [])
+
+        out_img, out_mode = sel.select("✨ CREATE FROM PROMPT", created_plate=img_create, loaded_image=None)
+        self.assertIs(out_img, img_create)
+        self.assertEqual(out_mode, "✨ CREATE FROM PROMPT")
+
+        out_img2, out_mode2 = sel.select("💡 RELIGHT IMAGE", created_plate=None, loaded_image=img_load)
+        self.assertIs(out_img2, img_load)
+        self.assertEqual(out_mode2, "💡 RELIGHT IMAGE")
+
+        # Legacy aliases remain accepted for backward compatibility
+        self.assertEqual(sel.select("RELIGHT PHOTO", loaded_image=img_load)[1], "💡 RELIGHT IMAGE")
+        self.assertEqual(sel.select("Relight Loaded Image", loaded_image=img_load)[1], "💡 RELIGHT IMAGE")
+        self.assertEqual(sel.select("CREATE FROM PROMPT", created_plate=img_create)[1], "✨ CREATE FROM PROMPT")
+        self.assertEqual(sel.select("Create Base Plate", created_plate=img_create)[1], "✨ CREATE FROM PROMPT")
+
+        with self.assertRaises(ValueError):
+            sel.select("✨ CREATE FROM PROMPT", created_plate=None, loaded_image=img_load)
+        with self.assertRaises(ValueError):
+            sel.select("Unknown Mode", created_plate=img_create, loaded_image=img_load)
+
     def test_krea2_workflows_contract_and_acyclic_dag(self):
         expected = [
-            "StudioLight_Create_Krea2.json",
-            "StudioLight_Create_Krea2_Turbo.json",
-            "StudioLight_Relight_Krea2.json",
-            "StudioLight_Relight_Krea2_Turbo.json",
+            "StudioLight_Krea2_Raw.json",
+            "StudioLight_Krea2_Turbo.json",
         ]
         actual = sorted(p.name for p in WORKFLOWS_KREA2.glob("*.json"))
         self.assertEqual(actual, expected)
@@ -239,6 +300,19 @@ class TestKrea2V02(unittest.TestCase):
                         f"{name} node #{n['id']} ({n.get('type')}) widgets_values mismatch",
                     )
 
+            # Assert zero overlapping node boxes
+            nlist = wf["nodes"]
+            for i in range(len(nlist)):
+                ax1, ay1 = nlist[i]["pos"]
+                ax2, ay2 = ax1 + nlist[i]["size"][0], ay1 + nlist[i]["size"][1]
+                for j in range(i + 1, len(nlist)):
+                    bx1, by1 = nlist[j]["pos"]
+                    bx2, by2 = bx1 + nlist[j]["size"][0], by1 + nlist[j]["size"][1]
+                    self.assertFalse(
+                        ax1 < bx2 and ax2 > bx1 and ay1 < by2 and ay2 > by1,
+                        f"Overlap between #{nlist[i]['id']} and #{nlist[j]['id']} in {name}",
+                    )
+
             q = deque([nid for nid, deg in indeg.items() if deg == 0])
             seen = 0
             while q:
@@ -251,40 +325,159 @@ class TestKrea2V02(unittest.TestCase):
             self.assertEqual(seen, len(nodes), f"Cycle detected in {name}")
 
             self.assertIn(110, nodes)
+            self.assertIn(120, nodes)
+            self.assertIn(122, nodes)
+            self.assertEqual(nodes[122]["type"], "StudioLightModeSwitch")
+            self.assertEqual(nodes[120]["type"], "StudioLightSourceSelect")
+            # Decode Pass 1 (#12) must feed only #120 so RELIGHT PHOTO skips Pass 1 lazily
+            p1_dec_targets = [links_by_id[lid][3] for lid in nodes[12]["outputs"][0]["links"]]
+            self.assertEqual(p1_dec_targets, [120])
+
             self.assertEqual(nodes[110]["type"], "StudioLightPass2Prompt")
+            self.assertEqual(nodes[110]["widgets_values_named"]["detail_style"], "None (Neutral / Product)")
             self.assertEqual(nodes[15]["widgets_values"][27], "Krea 2")
             self.assertEqual(nodes[8]["widgets_values"][5], "Krea 2")
+            comp = nodes[17]["widgets_values_named"]
+            self.assertEqual(comp["operation"], "Add studio light")
+            self.assertEqual(comp["studio_strength"], 1.3)
+            self.assertEqual(comp["source_preservation"], 1.0)
+            self.assertFalse(nodes[15]["widgets_values"][28])
+            w, h = nodes[4]["widgets_values"][:2]
+            self.assertGreaterEqual(w, 512)
+            self.assertGreaterEqual(h, 512)
+            self.assertEqual(w % 16, 0)
+            self.assertEqual(h % 16, 0)
+
             p2_neg = nodes[5]["widgets_values"][0].lower()
             self.assertNotIn("blue tint", p2_neg)
             self.assertNotIn("cyan cast", p2_neg)
 
-            lora_nodes = [n for n in wf["nodes"] if n.get("type") == "LoraLoaderModelOnly"]
+            # Model loader nodes must embed valid download URLs
+            for nid in (1, 2, 3, 113):
+                models_meta = nodes[nid].get("properties", {}).get("models", [])
+                self.assertTrue(models_meta and models_meta[0].get("url", "").startswith("https://"))
+
+            lora_names = [n["widgets_values"][0] for n in wf["nodes"] if n.get("type") == "LoraLoaderModelOnly"]
+            self.assertIn("krea2_identity_edit_v1_2_r128.safetensors", lora_names)
+            node_types = {n.get("type") for n in wf["nodes"]}
+            self.assertIn("Krea2EditModelPatch", node_types)
+            self.assertIn("Krea2EditGroundedEncode", node_types)
+
             p2 = nodes[25]["widgets_values_named"]
-            self.assertEqual(p2["sampler_name"], "euler")
-            self.assertEqual(p2["scheduler"], "beta")
-            self.assertEqual(p2["denoise"], 0.5)
+            self.assertEqual(p2["seed"], 42)
             self.assertEqual(p2["cfg"], 1.0)
+            self.assertEqual(p2["sampler_name"], "euler")
+            self.assertEqual(p2["scheduler"], "simple")
+            self.assertEqual(nodes[5]["widgets_values"][0], "")
+
+            p1 = nodes[11]["widgets_values_named"]
+            self.assertEqual(p1["noise_seed"], 424242)
+            self.assertNotEqual(p2["seed"], p1["noise_seed"])
+            self.assertEqual(p1["sampler_name"], "euler")
+            self.assertEqual(p1["scheduler"], "simple")
+            self.assertGreaterEqual(p1["end_at_step"], 10000)
+            self.assertEqual(p1["cfg"], 1.0)
+            self.assertEqual(p1["steps"], 14)
+
+            self.assertEqual(p2["steps"], 14)
+            self.assertEqual(p2["denoise"], 0.65)
             if name.endswith("_Turbo.json"):
                 self.assertEqual(nodes[1]["widgets_values"][0], "krea2_turbo_int8_convrot.safetensors")
-                self.assertEqual(lora_nodes, [], f"{name} must not stack Turbo LoRA on standalone Turbo checkpoint")
-                self.assertEqual(p2["steps"], 10)
+                self.assertEqual(lora_names, ["krea2_identity_edit_v1_2_r128.safetensors"])
             else:
                 self.assertEqual(nodes[1]["widgets_values"][0], "krea2_raw_int8_convrot.safetensors")
-                expected_loras = 2 if "Create" in name else 1
-                self.assertEqual(len(lora_nodes), expected_loras)
-                self.assertEqual(p2["steps"], 16 if "Create" in name else 14)
-                for ln in lora_nodes:
-                    self.assertEqual(ln["widgets_values_named"]["lora_name"], "krea2_turbo_lora_rank_64_bf16.safetensors")
+                self.assertIn("krea2_turbo_lora_rank_64_bf16.safetensors", lora_names)
 
-            if "Create" in name:
-                self.assertIn(111, nodes)
-                self.assertIn("harsh directional shadows", nodes[111]["widgets_values"][0].lower())
-                p1 = nodes[11]["widgets_values_named"]
-                self.assertEqual(p1["sampler_name"], "euler")
-                self.assertEqual(p1["scheduler"], "simple")
-                self.assertEqual(p1["cfg"], 1.0)
-                self.assertEqual(p1["end_at_step"], 10000)
-                self.assertEqual(p1["steps"], 10 if name.endswith("_Turbo.json") else 12)
+    def test_turbo_and_raw_workflows_share_identical_settings(self):
+        turbo = json.loads((REPO_ROOT / "workflows_krea2" / "StudioLight_Krea2_Turbo.json").read_text())
+        raw = json.loads((REPO_ROOT / "workflows_krea2" / "StudioLight_Krea2_Raw.json").read_text())
+        tn = {n["id"]: n for n in turbo["nodes"]}
+        rn = {n["id"]: n for n in raw["nodes"]}
+        self.assertEqual(set(tn) - set(rn), set())
+        self.assertEqual(set(rn) - set(tn), {112, 118})
+        variant_nodes = {1, 27, 34, 38, 41, 117}
+        for nid in sorted(set(tn) & set(rn)):
+            if nid in variant_nodes:
+                continue
+            self.assertEqual(
+                tn[nid].get("widgets_values"),
+                rn[nid].get("widgets_values"),
+                f"Node #{nid} ({tn[nid].get('type')}) widgets_values drifted between Turbo and Raw",
+            )
+            self.assertEqual(
+                tn[nid].get("widgets_values_named"),
+                rn[nid].get("widgets_values_named"),
+                f"Node #{nid} ({tn[nid].get('type')}) widgets_values_named drifted between Turbo and Raw",
+            )
+
+    def test_replace_subject_light_matches_bright_or_dark_environment_floor(self):
+        H, W = 32, 32
+        subj = torch.zeros((1, H, W, 1))
+        subj[:, 8:24, 8:24] = 1.0
+        zero3 = torch.zeros((1, H, W, 3))
+        noir_amb = torch.full((1, H, W, 3), 0.02)
+        base_white = torch.full((1, H, W, 3), 0.72)  # sRGB white ceramic albedo (~0.48 linear)
+        telemetry = {
+            "schema_version": 2,
+            "depth_convention": "relative_near_one",
+            "surface_direct_diffuse": zero3,
+            "surface_direct_specular": zero3,
+            "surface_ambient_rgb": noir_amb,
+        }
+        bright_scene = torch.full((1, H, W, 3), 0.75)  # ~0.52 linear sunny travertine room
+        bright_contract, _, _, _ = StudioLightSceneContract().build(
+            "Matte off-white ceramic vase in a bright travertine studio",
+            environment="Enclosed",
+            ambient_intent="Auto",
+        )
+        bright_proxy, _, _, _, bright_passes, bright_rep = render_consistent(
+            source=bright_scene,
+            diffuse_base=base_white,
+            telemetry=telemetry,
+            scene_contract=bright_contract,
+            operation="Replace subject light",
+            studio_strength=0.85,
+            source_preservation=0.05,
+            subject_mask=subj,
+        )
+        subj_mean_lum = float(bright_proxy[:, 10:22, 10:22].mean())
+        self.assertGreater(subj_mean_lum, 0.35, f"Bright-room subject collapsed too dark: {subj_mean_lum:.3f}")
+        self.assertGreater(json.loads(bright_rep)["env_fill_mean"], 0.01)
+        self.assertIn("new_env_fill", bright_passes)
+
+        # Dark studio background or explicit Dark ambient_intent must preserve deep Noir contrast
+        dark_scene = torch.full((1, H, W, 3), 0.12)
+        dark_contract, _, _, _ = StudioLightSceneContract().build(
+            "Portrait in a dark studio",
+            environment="Enclosed",
+            ambient_intent="Dark",
+        )
+        dark_proxy, _, _, _, _, dark_rep = render_consistent(
+            source=dark_scene,
+            diffuse_base=base_white,
+            telemetry=telemetry,
+            scene_contract=dark_contract,
+            operation="Replace subject light",
+            studio_strength=1.0,
+            source_preservation=0.05,
+            subject_mask=subj,
+        )
+        self.assertLess(float(dark_proxy[:, 10:22, 10:22].mean()), 0.25)
+        self.assertLess(json.loads(dark_rep)["env_fill_mean"], 0.01)
+
+        # Degenerate 1x1 / no-background frame must remain finite with zero env fill
+        tiny = torch.full((1, 1, 1, 3), 0.7)
+        tiny_tel = {k: (v[:, :1, :1] if isinstance(v, torch.Tensor) else v) for k, v in telemetry.items()}
+        tiny_out, _, _, _, _, tiny_rep = render_consistent(
+            source=tiny,
+            diffuse_base=tiny,
+            telemetry=tiny_tel,
+            scene_contract=bright_contract,
+            operation="Replace subject light",
+            source_preservation=0.05,
+        )
+        self.assertTrue(torch.isfinite(tiny_out).all())
+        self.assertEqual(json.loads(tiny_rep)["env_fill_mean"], 0.0)
 
 
 if __name__ == "__main__":
