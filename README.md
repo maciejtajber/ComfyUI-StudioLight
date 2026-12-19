@@ -59,11 +59,11 @@ The core creative problem in generative AI is that changing a lighting prompt mu
 StudioLight locks the image and relights the **exact same source plate** with physical precision:
 
 <div align="center">
-  <a href="assets/studiolight_portrait_triptych.webp">
-    <img src="assets/studiolight_portrait_triptych.webp" alt="Same portrait under three lighting setups: directional shadows, soft beauty lighting, and warm/cool lighting" width="100%" />
+  <a href="assets/studiolight_portrait_triptych_v15.webp">
+    <img src="assets/studiolight_portrait_triptych_v15.webp" alt="Same portrait relit under three lighting moods: low-key noir, cool dusk, and warm golden hour" width="100%" />
   </a>
   <br>
-  <sub>Left to right: directional shadows · soft beauty lighting · warm/cool lighting. StudioLight lighting with FLUX.1 Krea refinement.</sub>
+  <sub>Left to right: low-key noir · cool dusk · warm golden hour. StudioLight v1.5 lighting with Krea 2 + Identity Lock.</sub>
 </div>
 
 ### Prompt Lottery vs. Spatial Control
