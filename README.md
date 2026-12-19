@@ -46,7 +46,7 @@ Instead of typing descriptive text and hoping the diffusion model understands yo
 
 StudioLight is a multi-engine lighting system for ComfyUI. It ships dedicated native workflows for **FLUX.1 (including FLUX.1 Krea [dev])** (`workflows/`) and **Krea 2 Raw / Krea 2 Turbo** (`workflows_krea2/`), alongside engine-agnostic custom nodes (`target_engine`: `Flux.1 / SDXL` and `Krea 2`). Additional DiT/VLM model families require explicit conditioning and schedule validation.
 
-https://github.com/user-attachments/assets/442d67d0-36c0-48c3-a2c8-aecac0bd61c4
+https://github.com/user-attachments/assets/f180469f-1071-4baf-a099-5b04e7aa53ca
 
 
 
