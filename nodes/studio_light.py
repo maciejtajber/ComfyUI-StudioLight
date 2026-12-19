@@ -187,7 +187,7 @@ class StudioLightRig:
                     "label_on": "Invert X (DSINE / Vision)",
                     "label_off": "Standard (OpenGL / Blender)",
                 }),
-                "target_engine": (["Flux.1", "SDXL"], {
+                "target_engine": (["Flux.1", "SDXL", "Krea 2"], {
                     "default": "Flux.1",
                 }),
                 # NOTE: widget-type optionals serialize in order AFTER the 26 required widgets (26 + 5 = 31 total).
@@ -357,6 +357,7 @@ class StudioLightRig:
         if hasattr(relighting_map, "_studiolight_telemetry") and isinstance(relighting_map._studiolight_telemetry, dict):
             relighting_map._studiolight_telemetry["lights"] = [key_params, fill_params, rim_params]
             relighting_map._studiolight_telemetry["camera_fov_deg"] = float(vertical_fov_deg)
+            relighting_map._studiolight_telemetry["target_engine"] = str(target_engine)
         return (relighting_map, probe_preview, lighting_prompt, specular_pass)
 
 

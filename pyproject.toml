@@ -4,8 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "comfyui-studiolight"
-description = "Three-point studio lighting rig with depth-based camera-space shadow raymarching, sampled area emitters, and Kelvin control for FLUX in ComfyUI."
-version = "1.0.0"
+description = "Three-point studio lighting rig with depth-based camera-space shadow raymarching, sampled area emitters, and Kelvin control for FLUX and Krea 2 in ComfyUI."
+version = "1.5.0"
+requires-python = ">=3.10"
 authors = [
     { name = "Maciej Tajber", email = "maciej@tajber.pl" }
 ]
@@ -37,4 +38,4 @@ include-package-data = true
 comfyui_studiolight = "."
 
 [tool.setuptools.package-data]
-comfyui_studiolight = ["web/*.js", "presets/*.json", "workflows/*.json", "docs/*.md"]
+comfyui_studiolight = ["web/*.js", "presets/*.json", "workflows/*.json", "workflows_krea2/*.json", "docs/*.md", "assets/StudioLight_T2I_00003_.png", "assets/studiolight_demo_portrait.jpg"]

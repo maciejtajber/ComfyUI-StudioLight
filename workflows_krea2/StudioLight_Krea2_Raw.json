@@ -1,0 +1,4478 @@
+{
+  "id": "8cfe85ad-eabb-4a05-8742-8080ebd9d2f5",
+  "revision": 1,
+  "last_node_id": 122,
+  "last_link_id": 69,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [
+        -4220,
+        510
+      ],
+      "size": [
+        380,
+        90
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "unet_name",
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "weight_dtype",
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "widget": {
+            "name": "weight_dtype"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MODEL",
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            1,
+            3
+          ]
+        }
+      ],
+      "title": "Krea 2 Raw INT8 (Comfy-Org)",
+      "properties": {
+        "Node name for S&R": "UNETLoader",
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "models": [
+          {
+            "name": "krea2_raw_int8_convrot.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/diffusion_models/krea2_raw_int8_convrot.safetensors",
+            "directory": "diffusion_models"
+          }
+        ]
+      },
+      "widgets_values": [
+        "krea2_raw_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "krea2_raw_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [
+        -4220,
+        640
+      ],
+      "size": [
+        380,
+        110
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip_name",
+          "name": "clip_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "clip_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "type",
+          "name": "type",
+          "type": "COMBO",
+          "widget": {
+            "name": "type"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "device",
+          "name": "device",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CLIP",
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 0,
+          "links": [
+            7,
+            8,
+            9
+          ]
+        }
+      ],
+      "title": "Qwen3-VL 4B FP8 (Krea 2 CLIP)",
+      "properties": {
+        "Node name for S&R": "CLIPLoader",
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "models": [
+          {
+            "name": "qwen3vl_4b_fp8_scaled.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/text_encoders/qwen3vl_4b_fp8_scaled.safetensors",
+            "directory": "text_encoders"
+          }
+        ]
+      },
+      "widgets_values": [
+        "qwen3vl_4b_fp8_scaled.safetensors",
+        "krea2",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
+        "type": "krea2",
+        "device": "default"
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [
+        -4220,
+        790
+      ],
+      "size": [
+        380,
+        60
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "vae_name",
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VAE",
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 0,
+          "links": [
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        }
+      ],
+      "title": "Qwen Image VAE",
+      "properties": {
+        "Node name for S&R": "VAELoader",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.0",
+        "models": [
+          {
+            "name": "qwen_image_vae.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/vae/qwen_image_vae.safetensors",
+            "directory": "vae"
+          }
+        ]
+      },
+      "widgets_values": [
+        "qwen_image_vae.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "qwen_image_vae.safetensors"
+      },
+      "color": "#2a363b",
+      "bgcolor": "#3f5159"
+    },
+    {
+      "id": 4,
+      "type": "EmptyLatentImage",
+      "pos": [
+        -3320,
+        -320
+      ],
+      "size": [
+        380,
+        110
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 2,
+      "inputs": [
+        {
+          "localized_name": "width",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "height",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "batch_size",
+          "name": "batch_size",
+          "type": "INT",
+          "widget": {
+            "name": "batch_size"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "LATENT",
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            19
+          ]
+        }
+      ],
+      "title": "Empty Latent (1152x1472)",
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.0"
+      },
+      "widgets_values": [
+        1152,
+        1472,
+        1
+      ],
+      "widgets_values_named": {
+        "width": 1152,
+        "height": 1472,
+        "batch_size": 1
+      },
+      "color": "#1b3447",
+      "bgcolor": "#10202c"
+    },
+    {
+      "id": 5,
+      "type": "CLIPTextEncode",
+      "pos": [
+        -3820,
+        900
+      ],
+      "size": [
+        380,
+        100
+      ],
+      "flags": {
+        "collapsed": false
+      },
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 7
+        },
+        {
+          "localized_name": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CONDITIONING",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            18,
+            66
+          ]
+        }
+      ],
+      "title": "Negative Conditioning (Keep Empty at CFG 1.0)",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.0"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      },
+      "color": "#5a2828",
+      "bgcolor": "#3b1919"
+    },
+    {
+      "id": 6,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        -3820,
+        -150
+      ],
+      "size": [
+        380,
+        180
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "value",
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            10
+          ]
+        }
+      ],
+      "title": "REQUIRED: Subject & Scene Prompt (Both Modes)",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.0"
+      },
+      "widgets_values": [
+        "Outdoor editorial portrait of a young East Asian woman with windswept dark shoulder-length hair wearing a dark navy wool overcoat, hand raised near the collar, open meadow and dusk sky horizon in soft focus background, 85mm shallow depth of field."
+      ],
+      "widgets_values_named": {
+        "value": "Outdoor editorial portrait of a young East Asian woman with windswept dark shoulder-length hair wearing a dark navy wool overcoat, hand raised near the collar, open meadow and dusk sky horizon in soft focus background, 85mm shallow depth of field."
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 8,
+      "type": "StudioLightSceneContract",
+      "pos": [
+        -3820,
+        70
+      ],
+      "size": [
+        380,
+        320
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "master_prompt",
+          "name": "master_prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "master_prompt"
+          },
+          "link": 10
+        },
+        {
+          "localized_name": "environment",
+          "name": "environment",
+          "type": "COMBO",
+          "widget": {
+            "name": "environment"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "ambient_intent",
+          "name": "ambient_intent",
+          "type": "COMBO",
+          "widget": {
+            "name": "ambient_intent"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "refinement_mode",
+          "name": "refinement_mode",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "refinement_mode"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "custom_pass2_prompt",
+          "name": "custom_pass2_prompt",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "custom_pass2_prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "target_engine",
+          "name": "target_engine",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "target_engine"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "scene_contract",
+          "name": "scene_contract",
+          "type": "STUDIOLIGHT_SCENE_CONTRACT",
+          "links": [
+            53,
+            59
+          ]
+        },
+        {
+          "localized_name": "pass1_capture_prompt",
+          "name": "pass1_capture_prompt",
+          "type": "STRING",
+          "links": [
+            11
+          ]
+        },
+        {
+          "localized_name": "pass2_scene_prompt",
+          "name": "pass2_scene_prompt",
+          "type": "STRING",
+          "links": [
+            60
+          ]
+        },
+        {
+          "localized_name": "report",
+          "name": "report",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "StudioLightSceneContract"
+      },
+      "widgets_values": [
+        "Auto",
+        "Auto",
+        "Auto",
+        "Auto",
+        "",
+        "Krea 2"
+      ],
+      "widgets_values_named": {
+        "master_prompt": "Auto",
+        "environment": "Auto",
+        "ambient_intent": "Auto",
+        "refinement_mode": "Auto",
+        "custom_pass2_prompt": "",
+        "target_engine": "Krea 2"
+      },
+      "color": "#362844",
+      "bgcolor": "#221430"
+    },
+    {
+      "id": 9,
+      "type": "CLIPTextEncode",
+      "pos": [
+        -3320,
+        -170
+      ],
+      "size": [
+        380,
+        90
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 2,
+      "inputs": [
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 8
+        },
+        {
+          "localized_name": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CONDITIONING",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            17
+          ]
+        }
+      ],
+      "title": "CLIP Text Encode (Pass 1 Shadowless Plate)",
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.0"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 11,
+      "type": "KSamplerAdvanced",
+      "pos": [
+        -3320,
+        -40
+      ],
+      "size": [
+        380,
+        670
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 2,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 2
+        },
+        {
+          "localized_name": "positive",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 17
+        },
+        {
+          "localized_name": "negative",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 18
+        },
+        {
+          "localized_name": "latent_image",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 19
+        },
+        {
+          "localized_name": "add_noise",
+          "name": "add_noise",
+          "type": "COMBO",
+          "widget": {
+            "name": "add_noise"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "noise_seed",
+          "name": "noise_seed",
+          "type": "INT",
+          "widget": {
+            "name": "noise_seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "steps",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "cfg",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "sampler_name",
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scheduler",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "start_at_step",
+          "name": "start_at_step",
+          "type": "INT",
+          "widget": {
+            "name": "start_at_step"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "end_at_step",
+          "name": "end_at_step",
+          "type": "INT",
+          "widget": {
+            "name": "end_at_step"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "return_with_leftover_noise",
+          "name": "return_with_leftover_noise",
+          "type": "COMBO",
+          "widget": {
+            "name": "return_with_leftover_noise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "LATENT",
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            20
+          ]
+        }
+      ],
+      "title": "Pass 1 Shadowless Plate Sampler",
+      "properties": {
+        "Node name for S&R": "KSamplerAdvanced",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.0"
+      },
+      "widgets_values": [
+        "enable",
+        424242,
+        "fixed",
+        14,
+        1,
+        "euler",
+        "simple",
+        0,
+        10000,
+        "disable"
+      ],
+      "widgets_values_named": {
+        "add_noise": "enable",
+        "noise_seed": 424242,
+        "control_after_generate": "fixed",
+        "steps": 14,
+        "cfg": 1,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "start_at_step": 0,
+        "end_at_step": 10000,
+        "return_with_leftover_noise": "disable"
+      },
+      "color": "#1b3447",
+      "bgcolor": "#10202c"
+    },
+    {
+      "id": 12,
+      "type": "VAEDecode",
+      "pos": [
+        -3320,
+        670
+      ],
+      "size": [
+        380,
+        50
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 2,
+      "inputs": [
+        {
+          "localized_name": "samples",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 20
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            21
+          ]
+        }
+      ],
+      "title": "Decode Pass 1 Plate",
+      "properties": {
+        "Node name for S&R": "VAEDecode",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.0"
+      },
+      "color": "#1b3447",
+      "bgcolor": "#10202c"
+    },
+    {
+      "id": 13,
+      "type": "PreviewImage",
+      "pos": [
+        -2820,
+        -200
+      ],
+      "size": [
+        380,
+        390
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 23
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "Preview: Active Source Plate",
+      "properties": {
+        "Node name for S&R": "PreviewImage",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.0"
+      },
+      "color": "#2a2d33",
+      "bgcolor": "#1c1e22"
+    },
+    {
+      "id": 14,
+      "type": "StudioLightMarigoldNormalsTest",
+      "pos": [
+        -1100,
+        -320
+      ],
+      "size": [
+        380,
+        220
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 29
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "steps",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "processing_resolution",
+          "name": "processing_resolution",
+          "type": "INT",
+          "widget": {
+            "name": "processing_resolution"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "ensemble_size",
+          "name": "ensemble_size",
+          "type": "INT",
+          "widget": {
+            "name": "ensemble_size"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "output_convention",
+          "name": "output_convention",
+          "type": "COMBO",
+          "widget": {
+            "name": "output_convention"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "normals",
+          "name": "normals",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            46,
+            47
+          ]
+        },
+        {
+          "localized_name": "native_preview",
+          "name": "native_preview",
+          "type": "IMAGE",
+          "slot_index": 1,
+          "links": []
+        },
+        {
+          "localized_name": "report",
+          "name": "report",
+          "type": "STRING",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "StudioLightMarigoldNormalsTest"
+      },
+      "widgets_values": [
+        42,
+        "fixed",
+        4,
+        768,
+        1,
+        "marigold_native"
+      ],
+      "widgets_values_named": {
+        "seed": 42,
+        "control_after_generate": "fixed",
+        "steps": 4,
+        "processing_resolution": 768,
+        "ensemble_size": 1,
+        "output_convention": "marigold_native"
+      },
+      "color": "#262b44",
+      "bgcolor": "#1b1f33"
+    },
+    {
+      "id": 15,
+      "type": "StudioLightRig",
+      "pos": [
+        -700,
+        -320
+      ],
+      "size": [
+        380,
+        930
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "normals_optional",
+          "name": "normals_optional",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 47
+        },
+        {
+          "localized_name": "depth_optional",
+          "name": "depth_optional",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 49
+        },
+        {
+          "localized_name": "preset",
+          "name": "preset",
+          "type": "COMBO",
+          "widget": {
+            "name": "preset"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "ambient_intensity",
+          "name": "ambient_intensity",
+          "type": "FLOAT",
+          "widget": {
+            "name": "ambient_intensity"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "invert_normals_y",
+          "name": "invert_normals_y",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "invert_normals_y"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "key_enabled",
+          "name": "key_enabled",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "key_enabled"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "key_azimuth",
+          "name": "key_azimuth",
+          "type": "FLOAT",
+          "widget": {
+            "name": "key_azimuth"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "key_elevation",
+          "name": "key_elevation",
+          "type": "FLOAT",
+          "widget": {
+            "name": "key_elevation"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "key_distance",
+          "name": "key_distance",
+          "type": "FLOAT",
+          "widget": {
+            "name": "key_distance"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "key_intensity",
+          "name": "key_intensity",
+          "type": "FLOAT",
+          "widget": {
+            "name": "key_intensity"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "key_kelvin",
+          "name": "key_kelvin",
+          "type": "INT",
+          "widget": {
+            "name": "key_kelvin"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "key_modifier",
+          "name": "key_modifier",
+          "type": "COMBO",
+          "widget": {
+            "name": "key_modifier"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "fill_enabled",
+          "name": "fill_enabled",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "fill_enabled"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "fill_azimuth",
+          "name": "fill_azimuth",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fill_azimuth"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "fill_elevation",
+          "name": "fill_elevation",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fill_elevation"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "fill_distance",
+          "name": "fill_distance",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fill_distance"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "fill_intensity",
+          "name": "fill_intensity",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fill_intensity"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "fill_kelvin",
+          "name": "fill_kelvin",
+          "type": "INT",
+          "widget": {
+            "name": "fill_kelvin"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "fill_modifier",
+          "name": "fill_modifier",
+          "type": "COMBO",
+          "widget": {
+            "name": "fill_modifier"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "rim_enabled",
+          "name": "rim_enabled",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "rim_enabled"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "rim_azimuth",
+          "name": "rim_azimuth",
+          "type": "FLOAT",
+          "widget": {
+            "name": "rim_azimuth"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "rim_elevation",
+          "name": "rim_elevation",
+          "type": "FLOAT",
+          "widget": {
+            "name": "rim_elevation"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "rim_distance",
+          "name": "rim_distance",
+          "type": "FLOAT",
+          "widget": {
+            "name": "rim_distance"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "rim_intensity",
+          "name": "rim_intensity",
+          "type": "FLOAT",
+          "widget": {
+            "name": "rim_intensity"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "rim_kelvin",
+          "name": "rim_kelvin",
+          "type": "INT",
+          "widget": {
+            "name": "rim_kelvin"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "rim_modifier",
+          "name": "rim_modifier",
+          "type": "COMBO",
+          "widget": {
+            "name": "rim_modifier"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "normal_boost",
+          "name": "normal_boost",
+          "type": "FLOAT",
+          "widget": {
+            "name": "normal_boost"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "ao_anchoring",
+          "name": "ao_anchoring",
+          "type": "FLOAT",
+          "widget": {
+            "name": "ao_anchoring"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "invert_normals_x",
+          "name": "invert_normals_x",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "invert_normals_x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "target_engine",
+          "name": "target_engine",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "target_engine"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "invert_depth",
+          "name": "invert_depth",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "invert_depth"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "aim_target",
+          "name": "aim_target",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "aim_target"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "depth_relief_scale",
+          "name": "depth_relief_scale",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "depth_relief_scale"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "relighting_map",
+          "name": "relighting_map",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            50
+          ]
+        },
+        {
+          "localized_name": "probe_preview",
+          "name": "probe_preview",
+          "type": "IMAGE",
+          "slot_index": 1,
+          "links": [
+            51
+          ]
+        },
+        {
+          "localized_name": "lighting_prompt",
+          "name": "lighting_prompt",
+          "type": "STRING",
+          "slot_index": 2,
+          "links": [
+            61
+          ]
+        },
+        {
+          "localized_name": "specular_pass",
+          "name": "specular_pass",
+          "type": "IMAGE",
+          "slot_index": 3,
+          "links": []
+        },
+        {
+          "localized_name": "telemetry",
+          "name": "telemetry",
+          "type": "STUDIOLIGHT_TELEMETRY",
+          "slot_index": 4,
+          "links": [
+            52,
+            62
+          ]
+        }
+      ],
+      "title": "StudioLightRig (3-Point Photographic Console)",
+      "properties": {
+        "Node name for S&R": "StudioLightRig"
+      },
+      "widgets_values": [
+        "Cinematic Film Noir",
+        0.01,
+        false,
+        true,
+        75,
+        20,
+        1.8,
+        1.5,
+        3200,
+        "Fresnel Spotlight",
+        false,
+        -45,
+        0,
+        2.5,
+        0.05,
+        3200,
+        "Octabox (Soft)",
+        true,
+        -150,
+        35,
+        1.5,
+        1.4,
+        6500,
+        "Stripbox",
+        1.35,
+        0.65,
+        false,
+        "Krea 2",
+        false,
+        "Upper",
+        0.3
+      ],
+      "widgets_values_named": {
+        "preset": "Cinematic Film Noir",
+        "ambient_intensity": 0.01,
+        "invert_normals_y": false,
+        "key_enabled": true,
+        "key_azimuth": 75,
+        "key_elevation": 20,
+        "key_distance": 1.8,
+        "key_intensity": 1.5,
+        "key_kelvin": 3200,
+        "key_modifier": "Fresnel Spotlight",
+        "fill_enabled": false,
+        "fill_azimuth": -45,
+        "fill_elevation": 0,
+        "fill_distance": 2.5,
+        "fill_intensity": 0.05,
+        "fill_kelvin": 3200,
+        "fill_modifier": "Octabox (Soft)",
+        "rim_enabled": true,
+        "rim_azimuth": -150,
+        "rim_elevation": 35,
+        "rim_distance": 1.5,
+        "rim_intensity": 1.4,
+        "rim_kelvin": 6500,
+        "rim_modifier": "Stripbox",
+        "normal_boost": 1.35,
+        "ao_anchoring": 0.65,
+        "invert_normals_x": false,
+        "target_engine": "Krea 2",
+        "invert_depth": false,
+        "aim_target": "Upper",
+        "depth_relief_scale": 0.3
+      },
+      "color": "#1b3829",
+      "bgcolor": "#0d2217"
+    },
+    {
+      "id": 16,
+      "type": "PreviewImage",
+      "pos": [
+        -300,
+        -320
+      ],
+      "size": [
+        380,
+        390
+      ],
+      "flags": {},
+      "order": 37,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 51
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "VFX Probes & Studio Radar",
+      "properties": {
+        "Node name for S&R": "PreviewImage",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.0"
+      },
+      "color": "#222",
+      "bgcolor": "#000"
+    },
+    {
+      "id": 17,
+      "type": "StudioLightConsistentComposite",
+      "pos": [
+        -700,
+        650
+      ],
+      "size": [
+        380,
+        310
+      ],
+      "flags": {},
+      "order": 43,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "source",
+          "name": "source",
+          "type": "IMAGE",
+          "link": 31
+        },
+        {
+          "localized_name": "diffuse_base",
+          "name": "diffuse_base",
+          "type": "IMAGE",
+          "link": 41
+        },
+        {
+          "localized_name": "telemetry",
+          "name": "telemetry",
+          "type": "STUDIOLIGHT_TELEMETRY",
+          "link": 52
+        },
+        {
+          "localized_name": "scene_contract",
+          "name": "scene_contract",
+          "type": "STUDIOLIGHT_SCENE_CONTRACT",
+          "link": 53
+        },
+        {
+          "localized_name": "subject_mask",
+          "name": "subject_mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 44
+        },
+        {
+          "localized_name": "sky_mask",
+          "name": "sky_mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "localized_name": "receiver_mask",
+          "name": "receiver_mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "localized_name": "operation",
+          "name": "operation",
+          "type": "COMBO",
+          "widget": {
+            "name": "operation"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "studio_strength",
+          "name": "studio_strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "studio_strength"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "specular_strength",
+          "name": "specular_strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "specular_strength"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scene_exposure",
+          "name": "scene_exposure",
+          "type": "FLOAT",
+          "widget": {
+            "name": "scene_exposure"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "source_preservation",
+          "name": "source_preservation",
+          "type": "FLOAT",
+          "widget": {
+            "name": "source_preservation"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "protect_far_background",
+          "name": "protect_far_background",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "protect_far_background"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "lit_proxy",
+          "name": "lit_proxy",
+          "type": "IMAGE",
+          "links": [
+            54,
+            55
+          ]
+        },
+        {
+          "localized_name": "new_diffuse_preview",
+          "name": "new_diffuse_preview",
+          "type": "IMAGE",
+          "links": [
+            56
+          ]
+        },
+        {
+          "localized_name": "new_specular_preview",
+          "name": "new_specular_preview",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "localized_name": "protected_background",
+          "name": "protected_background",
+          "type": "MASK",
+          "links": []
+        },
+        {
+          "localized_name": "linear_HDR_passes",
+          "name": "linear_HDR_passes",
+          "type": "STUDIOLIGHT_PASSES",
+          "links": []
+        },
+        {
+          "localized_name": "report",
+          "name": "report",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "StudioLightConsistentComposite"
+      },
+      "widgets_values": [
+        "Add studio light",
+        1.3,
+        0,
+        0,
+        1.0,
+        true
+      ],
+      "widgets_values_named": {
+        "operation": "Add studio light",
+        "studio_strength": 1.3,
+        "specular_strength": 0,
+        "scene_exposure": 0,
+        "source_preservation": 1.0,
+        "protect_far_background": true
+      },
+      "color": "#1b3829",
+      "bgcolor": "#0d2217"
+    },
+    {
+      "id": 19,
+      "type": "PreviewImage",
+      "pos": [
+        -300,
+        540
+      ],
+      "size": [
+        380,
+        390
+      ],
+      "flags": {},
+      "order": 46,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 54
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "Exact proxy sent to Krea — ungraded",
+      "properties": {
+        "Node name for S&R": "PreviewImage",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.0"
+      },
+      "color": "#1b3829",
+      "bgcolor": "#0d2217"
+    },
+    {
+      "id": 20,
+      "type": "VAEEncode",
+      "pos": [
+        -1100,
+        930
+      ],
+      "size": [
+        380,
+        60
+      ],
+      "flags": {},
+      "order": 47,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "pixels",
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 55
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "LATENT",
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            57,
+            58
+          ]
+        }
+      ],
+      "title": "VAE Encode Lit Plate",
+      "properties": {
+        "Node name for S&R": "VAEEncode",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.0"
+      },
+      "color": "#1b3447",
+      "bgcolor": "#10202c"
+    },
+    {
+      "id": 22,
+      "type": "PreviewAny",
+      "pos": [
+        160,
+        -320
+      ],
+      "size": [
+        380,
+        320
+      ],
+      "flags": {},
+      "order": 41,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "source",
+          "name": "source",
+          "type": "*",
+          "link": 63
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": []
+        }
+      ],
+      "title": "Preview Pass 2 Scene Prompt",
+      "properties": {
+        "Node name for S&R": "PreviewAny",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.0"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {},
+      "color": "#362844",
+      "bgcolor": "#221430"
+    },
+    {
+      "id": 25,
+      "type": "KSampler",
+      "pos": [
+        620,
+        -320
+      ],
+      "size": [
+        380,
+        670
+      ],
+      "flags": {},
+      "order": 51,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 6
+        },
+        {
+          "localized_name": "positive",
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 65
+        },
+        {
+          "localized_name": "negative",
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 66
+        },
+        {
+          "localized_name": "latent_image",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 58
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "steps",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "cfg",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "sampler_name",
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scheduler",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "denoise",
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "LATENT",
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            67
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.0"
+      },
+      "widgets_values": [
+        42,
+        "fixed",
+        14,
+        1,
+        "euler",
+        "simple",
+        0.65
+      ],
+      "widgets_values_named": {
+        "seed": 42,
+        "control_after_generate": "fixed",
+        "steps": 14,
+        "cfg": 1,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 0.65
+      },
+      "color": "#1b3447",
+      "bgcolor": "#10202c"
+    },
+    {
+      "id": 26,
+      "type": "VAEDecode",
+      "pos": [
+        1020,
+        -320
+      ],
+      "size": [
+        380,
+        50
+      ],
+      "flags": {},
+      "order": 52,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "samples",
+          "name": "samples",
+          "type": "LATENT",
+          "link": 67
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            68
+          ]
+        }
+      ],
+      "title": "Decode Final Master",
+      "properties": {
+        "Node name for S&R": "VAEDecode",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.0"
+      },
+      "color": "#1b3447",
+      "bgcolor": "#10202c"
+    },
+    {
+      "id": 27,
+      "type": "SaveImage",
+      "pos": [
+        1020,
+        -230
+      ],
+      "size": [
+        550,
+        580
+      ],
+      "flags": {},
+      "order": 53,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 68
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "💎 FINAL LIT RENDER",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.30.0",
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "StudioLight_Krea2_Raw"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "StudioLight_Krea2_Raw"
+      },
+      "color": "#222",
+      "bgcolor": "#000"
+    },
+    {
+      "id": 29,
+      "type": "DepthAnythingV2Preprocessor",
+      "pos": [
+        -1100,
+        370
+      ],
+      "size": [
+        380,
+        90
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 30
+        },
+        {
+          "localized_name": "ckpt_name",
+          "name": "ckpt_name",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "ckpt_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "resolution",
+          "name": "resolution",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "resolution"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            48,
+            49
+          ]
+        }
+      ],
+      "title": "Extract Depth (Depth Anything V2)",
+      "properties": {
+        "Node name for S&R": "DepthAnythingV2Preprocessor"
+      },
+      "widgets_values": [
+        "depth_anything_v2_vits.pth",
+        1024
+      ],
+      "widgets_values_named": {
+        "ckpt_name": "depth_anything_v2_vits.pth",
+        "resolution": 1024
+      },
+      "color": "#262b44",
+      "bgcolor": "#1b1f33"
+    },
+    {
+      "id": 30,
+      "type": "PreviewImage",
+      "pos": [
+        -1100,
+        500
+      ],
+      "size": [
+        380,
+        390
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 48
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "Preview: Depth Map",
+      "properties": {
+        "Node name for S&R": "PreviewImage",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.0"
+      },
+      "color": "#262b44",
+      "bgcolor": "#1b1f33"
+    },
+    {
+      "id": 31,
+      "type": "PreviewImage",
+      "pos": [
+        -1100,
+        -60
+      ],
+      "size": [
+        380,
+        390
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 46
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "Preview: Marigold 3D Normals",
+      "properties": {
+        "Node name for S&R": "PreviewImage",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.0"
+      },
+      "color": "#262b44",
+      "bgcolor": "#1b1f33"
+    },
+    {
+      "id": 32,
+      "type": "PreviewImage",
+      "pos": [
+        -300,
+        110
+      ],
+      "size": [
+        380,
+        390
+      ],
+      "flags": {},
+      "order": 38,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 50
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "Preview: Pure Relighting Field (VFX Isolation)",
+      "properties": {
+        "Node name for S&R": "PreviewImage",
+        "cnr_id": "comfy-core",
+        "ver": "0.30.0"
+      },
+      "color": "#1b3829",
+      "bgcolor": "#0d2217"
+    },
+    {
+      "id": 34,
+      "type": "MarkdownNote",
+      "pos": [
+        620,
+        710
+      ],
+      "size": [
+        380,
+        170
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "FINAL RENDER",
+      "properties": {},
+      "widgets_values": [
+        "### Pass 2 Relight (Krea 2 Raw + Turbo LoRA + Identity Lock)\n\n14 Steps · `euler / simple` · `CFG 1.0` · `denoise 0.65`\n\n`Krea2EditModelPatch` (`ref_boost = 1.15`) preserves source identity across strong lighting swings (tune `0.85–1.35` vs `denoise 0.64–0.72`)."
+      ],
+      "widgets_values_named": {
+        "text": "### Pass 2 Relight (Krea 2 Raw + Turbo LoRA + Identity Lock)\n\n14 Steps · `euler / simple` · `CFG 1.0` · `denoise 0.65`\n\n`Krea2EditModelPatch` (`ref_boost = 1.15`) preserves source identity across strong lighting swings (tune `0.85–1.35` vs `denoise 0.64–0.72`)."
+      },
+      "color": "#223a50",
+      "bgcolor": "#172838"
+    },
+    {
+      "id": 35,
+      "type": "MarkdownNote",
+      "pos": [
+        -1100,
+        1060
+      ],
+      "size": [
+        380,
+        460
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "STUDIO LIGHT RIG",
+      "properties": {},
+      "widgets_values": [
+        "### StudioLightRig\n\nPurpose: Simulates 3 physical studio fixtures (Key, Fill, Rim) in 3D camera space with Kelvin color temperature, azimuth/elevation, distance, intensity, and modifier softness.\n\nnormal_boost / ao_anchoring: Controls surface micro-relief sharpness and contact shadow grounding on the subject.\n\ntarget_engine: Keep set to Krea 2 for calibrated Krea 2 optical prompt synthesis.\n\n### StudioLight Consistent Relighting\n\nPurpose: Composites the 3D rig's physical diffuse and specular lighting onto the de-lit albedo plate while respecting scene boundaries.\n\noperation: Add studio light layers the 3D fixtures onto existing scene lighting (best for dark rooms, clubs, or practical-lit scenes). Replace subject light strips existing subject lighting and matches the room's ambient floor (best for studio portraits and Noir).\n\nstudio_strength: Scales overall 3D rig brightness on the subject (default 1.00–1.35).\n\nspecular_strength: Adds crisp physically-based rim and skin/material highlights (0.00 disables synthetic speculars).\n\nscene_exposure: Adjusts overall exposure in stops before diffusion synthesis (use negative values for moody/dark scenes).\n\nsource_preservation: Active in Replace subject light mode only — 0.05 wipes old shadows cleanly for 180° relights, while higher values blend back original subject illumination. Add studio light always retains the source scene.\n\nprotect_far_background: Prevents studio lights from spilling onto distant background geometry and sky."
+      ],
+      "widgets_values_named": {
+        "text": "### StudioLightRig\n\nPurpose: Simulates 3 physical studio fixtures (Key, Fill, Rim) in 3D camera space with Kelvin color temperature, azimuth/elevation, distance, intensity, and modifier softness.\n\nnormal_boost / ao_anchoring: Controls surface micro-relief sharpness and contact shadow grounding on the subject.\n\ntarget_engine: Keep set to Krea 2 for calibrated Krea 2 optical prompt synthesis.\n\n### StudioLight Consistent Relighting\n\nPurpose: Composites the 3D rig's physical diffuse and specular lighting onto the de-lit albedo plate while respecting scene boundaries.\n\noperation: Add studio light layers the 3D fixtures onto existing scene lighting (best for dark rooms, clubs, or practical-lit scenes). Replace subject light strips existing subject lighting and matches the room's ambient floor (best for studio portraits and Noir).\n\nstudio_strength: Scales overall 3D rig brightness on the subject (default 1.00–1.35).\n\nspecular_strength: Adds crisp physically-based rim and skin/material highlights (0.00 disables synthetic speculars).\n\nscene_exposure: Adjusts overall exposure in stops before diffusion synthesis (use negative values for moody/dark scenes).\n\nsource_preservation: Active in Replace subject light mode only — 0.05 wipes old shadows cleanly for 180° relights, while higher values blend back original subject illumination. Add studio light always retains the source scene.\n\nprotect_far_background: Prevents studio lights from spilling onto distant background geometry and sky."
+      },
+      "color": "#224234",
+      "bgcolor": "#172e24"
+    },
+    {
+      "id": 38,
+      "type": "MarkdownNote",
+      "pos": [
+        -3320,
+        790
+      ],
+      "size": [
+        380,
+        200
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "✨ CREATE FROM PROMPT",
+      "properties": {},
+      "widgets_values": [
+        "### ✨ CREATE FROM PROMPT (Krea 2 Raw)\n\nDefault: 14 Steps · `euler / simple` · `CFG 1.0` · `end_at_step = 10000` (with Pass 1 Turbo LoRA in MODELS).\n\nPure Raw option: bypass `Turbo LoRA — Pass 1` (`Ctrl+B`) in MODELS and set `steps = 52`, `CFG = 3.5`.\n\nAuto-muted (`0s`) in **💡 RELIGHT IMAGE** mode. Flip the top-left switch to **✨ CREATE FROM PROMPT** to light up this sector."
+      ],
+      "color": "#243e54",
+      "bgcolor": "#182b3a"
+    },
+    {
+      "id": 41,
+      "type": "MarkdownNote",
+      "pos": [
+        -4730,
+        -370
+      ],
+      "size": [
+        450,
+        905
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "INFO",
+      "properties": {},
+      "widgets_values": [
+        "# StudioLight v1.5\n## Unified Studio — Krea 2 Raw + Identity Lock\n\n**Compatibility:** Krea 2 ONLY (`Qwen3-VL` + `qwen_image_vae`). For `FLUX.1` / `FLUX.1 Krea [dev]`, use `workflows/StudioLight_Create.json` or `StudioLight_Relight.json`.\n\n### Required Models (Click to Download / Auto-Linked)\n\nDiffusion UNET (`models/diffusion_models/`): [krea2_raw_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/Krea-2/resolve/main/diffusion_models/krea2_raw_int8_convrot.safetensors) (`Comfy-Org/Krea-2`)\n\nLoRAs (`models/loras/`): [krea2_identity_edit_v1_2_r128.safetensors](https://huggingface.co/conradlocke/krea2-identity-edit/resolve/main/krea2_identity_edit_v1_2_r128.safetensors) + [krea2_turbo_lora_rank_64_bf16.safetensors](https://huggingface.co/Comfy-Org/Krea-2/resolve/main/loras/krea2_turbo_lora_rank_64_bf16.safetensors)\n\nText Encoder (`models/text_encoders/`): [qwen3vl_4b_fp8_scaled.safetensors](https://huggingface.co/Comfy-Org/Krea-2/resolve/main/text_encoders/qwen3vl_4b_fp8_scaled.safetensors) (`type=krea2`)\n\nVAE (`models/vae/`): [qwen_image_vae.safetensors](https://huggingface.co/Comfy-Org/Krea-2/resolve/main/vae/qwen_image_vae.safetensors)\n\nIdentity Lock Node: [ComfyUI-Krea2Edit](https://github.com/lbouaraba/comfyui-krea2edit) (`Krea2EditGroundedEncode` + `Krea2EditModelPatch`)\n\nNormals / De-Light / Depth / Mask: Marigold Normals & IID v1-1 + Depth Anything V2 + BiRefNet (auto-downloaded)\n\n### Quick Start\n\n**1. Choose Mode (STEP 1):** Click **💡 RELIGHT IMAGE** (auto-mutes STEP 2 in `0s`) or **✨ CREATE FROM PROMPT** (auto-mutes `YOUR IMAGE`) on the top-left `STUDIO MODE SWITCH`.\n\n**2. Required Prompt (STEP 1):** Describe your subject in `REQUIRED: Subject & Scene Prompt` (used in both modes). Leave `Negative Conditioning` empty at `CFG 1.0`.\n\n**3. Light Rig (STEP 5):** Dial Key / Fill / Rim and Kelvin on `StudioLightRig` (`target_engine: Krea 2`).\n\n### KSampler Live Previews (Optional)\n\n**Fast Built-In:** Set `Settings → Execution → Live preview method` to `Latent2RGB` (zero download).\n\n**TAESD High-Detail (Krea 2):** Download [lighttaew2_1.safetensors](https://huggingface.co/lightx2v/Autoencoders/resolve/main/lighttaew2_1.safetensors) into `ComfyUI/models/vae_approx/` and launch with `--preview-method taesd`:\n\n`mkdir -p models/vae_approx && curl -L https://huggingface.co/lightx2v/Autoencoders/resolve/main/lighttaew2_1.safetensors -o models/vae_approx/lighttaew2_1.safetensors`\n\n### Calibration Rules\n\n**Consistent Relighting:** Default is `Add studio light` (`source_preservation = 1.0`) to preserve natural fabric & scene atmosphere. Switch to `Replace subject light` (`source_preservation = 0.25`) to strip harsh existing lighting for Film Noir sculpting.\n\n**Krea 2 Denoise & Identity Hold:** Run Pass 2 at `denoise 0.64–0.70` (`CFG 1.0`, `euler / simple`) with `ref_boost ~1.10–1.25` to avoid plastic skin while keeping identity locked.\n\n**Pure Raw Pass 1:** Bypass `Turbo LoRA — Pass 1` (`Ctrl+B`) inside `MODELS` and set STEP 2 Sampler to `50–52` steps @ `CFG 3.5`.\n\n**Two-Pass Seed Rule:** Always keep Pass 1 (`424242`) and Pass 2 (`42`) on **different seeds** in `CREATE FROM PROMPT`—reusing Pass 1's seed in Pass 2 triggers speckle resonance under `Krea2Edit`."
+      ],
+      "color": "#df691a",
+      "bgcolor": "#cb5506"
+    },
+    {
+      "id": 58,
+      "type": "StudioLightMarigoldDeLight",
+      "pos": [
+        -2360,
+        -320
+      ],
+      "size": [
+        380,
+        350
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 26
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "steps",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "processing_resolution",
+          "name": "processing_resolution",
+          "type": "INT",
+          "widget": {
+            "name": "processing_resolution"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "ensemble_size",
+          "name": "ensemble_size",
+          "type": "INT",
+          "widget": {
+            "name": "ensemble_size"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "device",
+          "name": "device",
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "allow_download",
+          "name": "allow_download",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "allow_download"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "offload_after_run",
+          "name": "offload_after_run",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "offload_after_run"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "local_model_path",
+          "name": "local_model_path",
+          "type": "STRING",
+          "widget": {
+            "name": "local_model_path"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "intrinsics_linear",
+          "name": "intrinsics_linear",
+          "type": "STUDIOLIGHT_INTRINSICS",
+          "links": []
+        },
+        {
+          "localized_name": "albedo_srgb",
+          "name": "albedo_srgb",
+          "type": "IMAGE",
+          "slot_index": 1,
+          "links": [
+            34,
+            35,
+            39
+          ]
+        },
+        {
+          "localized_name": "shading_preview_srgb",
+          "name": "shading_preview_srgb",
+          "type": "IMAGE",
+          "slot_index": 2,
+          "links": [
+            36
+          ]
+        },
+        {
+          "localized_name": "residual_preview_srgb",
+          "name": "residual_preview_srgb",
+          "type": "IMAGE",
+          "slot_index": 3,
+          "links": [
+            37
+          ]
+        },
+        {
+          "localized_name": "uncalibrated_reconstruction_srgb",
+          "name": "uncalibrated_reconstruction_srgb",
+          "type": "IMAGE",
+          "slot_index": 4,
+          "links": [
+            38
+          ]
+        },
+        {
+          "localized_name": "report",
+          "name": "report",
+          "type": "STRING",
+          "slot_index": 5,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "StudioLightMarigoldDeLight"
+      },
+      "widgets_values": [
+        42,
+        "fixed",
+        8,
+        1024,
+        2,
+        "auto",
+        true,
+        true,
+        ""
+      ],
+      "widgets_values_named": {
+        "seed": 42,
+        "control_after_generate": "fixed",
+        "steps": 8,
+        "processing_resolution": 1024,
+        "ensemble_size": 2,
+        "device": "auto",
+        "allow_download": true,
+        "offload_after_run": true,
+        "local_model_path": ""
+      },
+      "color": "#262b44",
+      "bgcolor": "#1b1f33"
+    },
+    {
+      "id": 60,
+      "type": "PreviewImage",
+      "pos": [
+        -1960,
+        -320
+      ],
+      "size": [
+        380,
+        390
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 35
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "Preview: Albedo (De-Light Base)",
+      "properties": {
+        "Node name for S&R": "PreviewImage",
+        "cnr_id": "comfy-core",
+        "ver": "0.35.0"
+      },
+      "color": "#262b44",
+      "bgcolor": "#1b1f33"
+    },
+    {
+      "id": 61,
+      "type": "PreviewImage",
+      "pos": [
+        -1960,
+        110
+      ],
+      "size": [
+        380,
+        390
+      ],
+      "flags": {},
+      "order": 33,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 36
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "Preview: Original Shading",
+      "properties": {
+        "Node name for S&R": "PreviewImage",
+        "cnr_id": "comfy-core",
+        "ver": "0.35.0"
+      },
+      "color": "#262b44",
+      "bgcolor": "#1b1f33"
+    },
+    {
+      "id": 63,
+      "type": "PreviewImage",
+      "pos": [
+        -1560,
+        -320
+      ],
+      "size": [
+        380,
+        390
+      ],
+      "flags": {},
+      "order": 34,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 37
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "Preview: Residual (Highlights/Non-diffuse)",
+      "properties": {
+        "Node name for S&R": "PreviewImage",
+        "cnr_id": "comfy-core",
+        "ver": "0.35.0"
+      },
+      "color": "#262b44",
+      "bgcolor": "#1b1f33"
+    },
+    {
+      "id": 64,
+      "type": "PreviewImage",
+      "pos": [
+        -1560,
+        110
+      ],
+      "size": [
+        380,
+        390
+      ],
+      "flags": {},
+      "order": 35,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 38
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "Preview: Diagnostic A*S+R",
+      "properties": {
+        "Node name for S&R": "PreviewImage",
+        "cnr_id": "comfy-core",
+        "ver": "0.35.0"
+      },
+      "color": "#262b44",
+      "bgcolor": "#1b1f33"
+    },
+    {
+      "id": 87,
+      "type": "StudioLightSubjectBackgroundBase",
+      "pos": [
+        -2360,
+        600
+      ],
+      "size": [
+        380,
+        120
+      ],
+      "flags": {},
+      "order": 40,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "subject_base",
+          "name": "subject_base",
+          "type": "IMAGE",
+          "link": 40
+        },
+        {
+          "localized_name": "background",
+          "name": "background",
+          "type": "IMAGE",
+          "link": 28
+        },
+        {
+          "localized_name": "reference_image",
+          "name": "reference_image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 39
+        },
+        {
+          "localized_name": "subject_mask",
+          "name": "subject_mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "localized_name": "edge_softness",
+          "name": "edge_softness",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "edge_softness"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "combined_base",
+          "name": "combined_base",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            42
+          ]
+        },
+        {
+          "localized_name": "subject_mask",
+          "name": "subject_mask",
+          "type": "MASK",
+          "slot_index": 1,
+          "links": [
+            43,
+            44
+          ]
+        },
+        {
+          "localized_name": "report",
+          "name": "report",
+          "type": "STRING",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "title": "Subject mask",
+      "properties": {
+        "Node name for S&R": "StudioLightSubjectBackgroundBase"
+      },
+      "widgets_values": [
+        0
+      ],
+      "widgets_values_named": {
+        "edge_softness": 0
+      },
+      "color": "#5e3c54",
+      "bgcolor": "#4a2840"
+    },
+    {
+      "id": 88,
+      "type": "PreviewImage",
+      "pos": [
+        -1960,
+        600
+      ],
+      "size": [
+        380,
+        390
+      ],
+      "flags": {},
+      "order": 44,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 42
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewImage",
+        "cnr_id": "comfy-core",
+        "ver": "0.42.1"
+      },
+      "color": "#5e3c54",
+      "bgcolor": "#4a2840"
+    },
+    {
+      "id": 89,
+      "type": "MaskToImage",
+      "pos": [
+        -2360,
+        760
+      ],
+      "size": [
+        380,
+        40
+      ],
+      "flags": {},
+      "order": 45,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "mask",
+          "name": "mask",
+          "type": "MASK",
+          "link": 43
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            45
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MaskToImage",
+        "cnr_id": "comfy-core",
+        "ver": "0.42.1"
+      },
+      "color": "#5e3c54",
+      "bgcolor": "#4a2840"
+    },
+    {
+      "id": 90,
+      "type": "PreviewImage",
+      "pos": [
+        -1560,
+        600
+      ],
+      "size": [
+        380,
+        390
+      ],
+      "flags": {},
+      "order": 49,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 45
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewImage",
+        "cnr_id": "comfy-core",
+        "ver": "0.42.1"
+      },
+      "color": "#5e3c54",
+      "bgcolor": "#4a2840"
+    },
+    {
+      "id": 92,
+      "type": "StudioLightDeLightStrength",
+      "pos": [
+        -2360,
+        70
+      ],
+      "size": [
+        380,
+        80
+      ],
+      "flags": {},
+      "order": 36,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "original",
+          "name": "original",
+          "type": "IMAGE",
+          "link": 27
+        },
+        {
+          "localized_name": "albedo",
+          "name": "albedo",
+          "type": "IMAGE",
+          "link": 34
+        },
+        {
+          "localized_name": "strength",
+          "name": "strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "delight_base",
+          "name": "delight_base",
+          "type": "IMAGE",
+          "links": [
+            40,
+            41
+          ]
+        }
+      ],
+      "title": "DeLight Strength",
+      "properties": {
+        "Node name for S&R": "StudioLightDeLightStrength"
+      },
+      "widgets_values": [
+        0.75
+      ],
+      "widgets_values_named": {
+        "strength": 0.75
+      },
+      "color": "#262b44",
+      "bgcolor": "#1b1f33"
+    },
+    {
+      "id": 93,
+      "type": "PreviewImage",
+      "pos": [
+        100,
+        540
+      ],
+      "size": [
+        380,
+        390
+      ],
+      "flags": {},
+      "order": 48,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 56
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "New studio diffuse",
+      "properties": {
+        "Node name for S&R": "PreviewImage",
+        "cnr_id": "comfy-core",
+        "ver": "0.42.1"
+      },
+      "color": "#1b3829",
+      "bgcolor": "#0d2217"
+    },
+    {
+      "id": 99,
+      "type": "MarkdownNote",
+      "pos": [
+        -2360,
+        1060
+      ],
+      "size": [
+        380,
+        110
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "DE-LIGHT (MARIGOLD)",
+      "properties": {},
+      "widgets_values": [
+        "### De-Light Engine (Marigold IID)\n\nStrips baked-in highlights and shadows from Pass 1 / the input photo into a neutral diffuse albedo plate.\n\nThis lets StudioLight's 3D Rig cast clean, physically accurate new shadows and speculars without fighting the original lighting."
+      ],
+      "widgets_values_named": {
+        "text": "### De-Light Engine (Marigold IID)\n\nStrips baked-in highlights and shadows from Pass 1 / the input photo into a neutral diffuse albedo plate.\n\nThis lets StudioLight's 3D Rig cast clean, physically accurate new shadows and speculars without fighting the original lighting."
+      },
+      "color": "#2e3450",
+      "bgcolor": "#1f2336"
+    },
+    {
+      "id": 100,
+      "type": "MarkdownNote",
+      "pos": [
+        -1960,
+        1060
+      ],
+      "size": [
+        380,
+        90
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "SUBJECT MASK (BIREFNET)",
+      "properties": {},
+      "widgets_values": [
+        "### Subject Mask (BiRefNet)\n\nAutomatically isolates the subject from the background so `Replace subject light` and `Add studio light` can relight the subject independently while matching the room's ambient floor."
+      ],
+      "widgets_values_named": {
+        "text": "### Subject Mask (BiRefNet)\n\nAutomatically isolates the subject from the background so `Replace subject light` and `Add studio light` can relight the subject independently while matching the room's ambient floor."
+      },
+      "color": "#4d3048",
+      "bgcolor": "#362133"
+    },
+    {
+      "id": 105,
+      "type": "LoadImage",
+      "pos": [
+        -4220,
+        -150
+      ],
+      "size": [
+        380,
+        540
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "choose file to upload",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            22
+          ]
+        },
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "💡 YOUR IMAGE (RELIGHT IMAGE)",
+      "properties": {
+        "Node name for S&R": "LoadImage",
+        "cnr_id": "comfy-core",
+        "ver": "0.42.1"
+      },
+      "widgets_values": [
+        "studiolight_demo_portrait.jpg",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "studiolight_demo_portrait.jpg",
+        "upload": "image"
+      },
+      "color": "#1c4e4d",
+      "bgcolor": "#123232"
+    },
+    {
+      "id": 106,
+      "type": "MarkdownNote",
+      "pos": [
+        -2820,
+        360
+      ],
+      "size": [
+        380,
+        180
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 12,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "ACTIVE SOURCE",
+      "properties": {},
+      "widgets_values": [
+        "### Active Source Plate\n\nRoutes whichever path is active on the top-left **STUDIO MODE SWITCH** (**💡 RELIGHT IMAGE** or **✨ CREATE FROM PROMPT**) into the 3D Relighting Studio and encodes the source plate for identity lock."
+      ],
+      "color": "#38414b",
+      "bgcolor": "#262c33"
+    },
+    {
+      "id": 110,
+      "type": "StudioLightPass2Prompt",
+      "pos": [
+        160,
+        40
+      ],
+      "size": [
+        380,
+        120
+      ],
+      "flags": {},
+      "order": 39,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "scene_contract",
+          "name": "scene_contract",
+          "type": "STUDIOLIGHT_SCENE_CONTRACT",
+          "link": 59
+        },
+        {
+          "localized_name": "pass2_scene_prompt",
+          "name": "pass2_scene_prompt",
+          "type": "STRING",
+          "link": 60
+        },
+        {
+          "localized_name": "lighting_prompt",
+          "name": "lighting_prompt",
+          "shape": 7,
+          "type": "STRING",
+          "link": 61
+        },
+        {
+          "localized_name": "telemetry",
+          "name": "telemetry",
+          "shape": 7,
+          "type": "STUDIOLIGHT_TELEMETRY",
+          "link": 62
+        },
+        {
+          "localized_name": "detail_style",
+          "name": "detail_style",
+          "type": "COMBO",
+          "widget": {
+            "name": "detail_style"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "pass2_prompt",
+          "name": "pass2_prompt",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            63,
+            64
+          ]
+        },
+        {
+          "localized_name": "report",
+          "name": "report",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "StudioLightPass2Prompt"
+      },
+      "widgets_values": [
+        "None (Neutral / Product)"
+      ],
+      "widgets_values_named": {
+        "detail_style": "None (Neutral / Product)"
+      },
+      "color": "#362844",
+      "bgcolor": "#221430"
+    },
+    {
+      "id": 112,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        -3820,
+        770
+      ],
+      "size": [
+        380,
+        90
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        },
+        {
+          "localized_name": "lora_name",
+          "name": "lora_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "lora_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "strength_model",
+          "name": "strength_model",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_model"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MODEL",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "title": "Turbo LoRA — Pass 1 (Optional · Ctrl+B Pure Raw)",
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly",
+        "models": [
+          {
+            "name": "krea2_turbo_lora_rank_64_bf16.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/loras/krea2_turbo_lora_rank_64_bf16.safetensors",
+            "directory": "loras"
+          }
+        ]
+      },
+      "widgets_values": [
+        "krea2_turbo_lora_rank_64_bf16.safetensors",
+        0.85
+      ],
+      "widgets_values_named": {
+        "lora_name": "krea2_turbo_lora_rank_64_bf16.safetensors",
+        "strength_model": 0.85
+      },
+      "color": "#4d3812",
+      "bgcolor": "#33240a"
+    },
+    {
+      "id": 113,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        -3820,
+        510
+      ],
+      "size": [
+        380,
+        90
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 3
+        },
+        {
+          "localized_name": "lora_name",
+          "name": "lora_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "lora_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "strength_model",
+          "name": "strength_model",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_model"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MODEL",
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            4
+          ]
+        }
+      ],
+      "title": "Krea2 Identity Edit LoRA v1.2",
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly",
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "models": [
+          {
+            "name": "krea2_identity_edit_v1_2_r128.safetensors",
+            "url": "https://huggingface.co/conradlocke/krea2-identity-edit/resolve/main/krea2_identity_edit_v1_2_r128.safetensors",
+            "directory": "loras"
+          }
+        ]
+      },
+      "widgets_values": [
+        "krea2_identity_edit_v1_2_r128.safetensors",
+        0.85
+      ],
+      "widgets_values_named": {
+        "lora_name": "krea2_identity_edit_v1_2_r128.safetensors",
+        "strength_model": 0.85
+      },
+      "color": "#4d3812",
+      "bgcolor": "#33240a"
+    },
+    {
+      "id": 114,
+      "type": "VAEEncode",
+      "pos": [
+        -2820,
+        230
+      ],
+      "size": [
+        380,
+        60
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "pixels",
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 24
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "VAE",
+          "link": 13
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "LATENT",
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            25
+          ]
+        }
+      ],
+      "title": "VAE Encode Source Identity",
+      "properties": {
+        "Node name for S&R": "VAEEncode",
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0"
+      },
+      "color": "#1b3447",
+      "bgcolor": "#10202c"
+    },
+    {
+      "id": 115,
+      "type": "Krea2EditModelPatch",
+      "pos": [
+        620,
+        390
+      ],
+      "size": [
+        380,
+        260
+      ],
+      "flags": {},
+      "order": 50,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 5
+        },
+        {
+          "localized_name": "source_latent",
+          "name": "source_latent",
+          "type": "LATENT",
+          "link": 25
+        },
+        {
+          "localized_name": "source_latent_b",
+          "name": "source_latent_b",
+          "shape": 7,
+          "type": "LATENT",
+          "link": null
+        },
+        {
+          "localized_name": "ref_boost_mask",
+          "name": "ref_boost_mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "localized_name": "vae",
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 15
+        },
+        {
+          "localized_name": "source_image",
+          "name": "source_image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 33
+        },
+        {
+          "localized_name": "source_image_b",
+          "name": "source_image_b",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "localized_name": "target_latent",
+          "name": "target_latent",
+          "shape": 7,
+          "type": "LATENT",
+          "link": 57
+        },
+        {
+          "localized_name": "ref_boost",
+          "name": "ref_boost",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "ref_boost"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "ref_boost_a",
+          "name": "ref_boost_a",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "ref_boost_a"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "fit_mode",
+          "name": "fit_mode",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "fit_mode"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MODEL",
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            6
+          ]
+        }
+      ],
+      "title": "Krea2 Edit Model Patch (Identity Lock)",
+      "properties": {
+        "cnr_id": "comfyui-krea2edit",
+        "ver": "bdfa8b267fdb13730868d435b277dcfe696ec083",
+        "Node name for S&R": "Krea2EditModelPatch"
+      },
+      "widgets_values": [
+        1.15,
+        1,
+        "fit"
+      ],
+      "widgets_values_named": {
+        "ref_boost": 1.15,
+        "ref_boost_a": 1,
+        "fit_mode": "fit"
+      },
+      "color": "#4d3812",
+      "bgcolor": "#33240a"
+    },
+    {
+      "id": 116,
+      "type": "Krea2EditGroundedEncode",
+      "pos": [
+        160,
+        200
+      ],
+      "size": [
+        380,
+        210
+      ],
+      "flags": {},
+      "order": 42,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "CLIP",
+          "link": 9
+        },
+        {
+          "localized_name": "image",
+          "name": "image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 32
+        },
+        {
+          "localized_name": "image_b",
+          "name": "image_b",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": 64
+        },
+        {
+          "localized_name": "grounding_px",
+          "name": "grounding_px",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "grounding_px"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "system_prompt",
+          "name": "system_prompt",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "system_prompt"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "CONDITIONING",
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            65
+          ]
+        }
+      ],
+      "title": "Krea2 Edit Grounded Encode (Qwen3-VL)",
+      "properties": {
+        "cnr_id": "comfyui-krea2edit",
+        "ver": "bdfa8b267fdb13730868d435b277dcfe696ec083",
+        "Node name for S&R": "Krea2EditGroundedEncode"
+      },
+      "widgets_values": [
+        "",
+        768,
+        ""
+      ],
+      "widgets_values_named": {
+        "prompt": "",
+        "grounding_px": 768,
+        "system_prompt": ""
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 117,
+      "type": "MarkdownNote",
+      "pos": [
+        -4220,
+        1060
+      ],
+      "size": [
+        780,
+        240
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 13,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "INPUTS & MODELS",
+      "properties": {},
+      "widgets_values": [
+        "### Mode Switch & Required Prompt\n\nPick **💡 RELIGHT IMAGE** or **✨ CREATE FROM PROMPT** at the top switch — the unused path mutes automatically on the canvas. `REQUIRED: Subject & Scene Prompt` is used in **both** modes: align it with `YOUR IMAGE` in 💡 RELIGHT IMAGE mode, or write your full scene in ✨ CREATE FROM PROMPT mode.\n\n### StudioLight Scene Contract & Models\n\nCoordinates scene context, Pass 1 neutral plate framing, and Pass 2 lighting synthesis (`target_engine = Krea 2`). Leave `Negative Conditioning` empty at `CFG 1.0`. `Krea2 Identity Edit LoRA v1.2` locks facial and product identity across relights. In Raw mode, `Turbo LoRA — Pass 2 Relight` stays active for Pass 2; bypass `Turbo LoRA — Pass 1` (`Ctrl+B`) + `52` steps @ `CFG 3.5` for pure undistilled Pass 1."
+      ],
+      "color": "#38414b",
+      "bgcolor": "#262c33"
+    },
+    {
+      "id": 118,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        -3820,
+        640
+      ],
+      "size": [
+        380,
+        90
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "MODEL",
+          "link": 4
+        },
+        {
+          "localized_name": "lora_name",
+          "name": "lora_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "lora_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "strength_model",
+          "name": "strength_model",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength_model"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "MODEL",
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            5
+          ]
+        }
+      ],
+      "title": "Turbo LoRA — Pass 2 Relight (Mandatory)",
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly",
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "models": [
+          {
+            "name": "krea2_turbo_lora_rank_64_bf16.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/loras/krea2_turbo_lora_rank_64_bf16.safetensors",
+            "directory": "loras"
+          }
+        ]
+      },
+      "widgets_values": [
+        "krea2_turbo_lora_rank_64_bf16.safetensors",
+        0.85
+      ],
+      "widgets_values_named": {
+        "lora_name": "krea2_turbo_lora_rank_64_bf16.safetensors",
+        "strength_model": 0.85
+      },
+      "color": "#4d3812",
+      "bgcolor": "#33240a"
+    },
+    {
+      "id": 120,
+      "type": "StudioLightSourceSelect",
+      "pos": [
+        -2820,
+        -320
+      ],
+      "size": [
+        380,
+        80
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "mode",
+          "name": "mode",
+          "type": "STRING",
+          "widget": {
+            "name": "mode"
+          },
+          "link": 69
+        },
+        {
+          "localized_name": "created_plate",
+          "name": "created_plate",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 21
+        },
+        {
+          "localized_name": "loaded_image",
+          "name": "loaded_image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 22
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            23,
+            24,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        },
+        {
+          "localized_name": "active_source",
+          "name": "active_source",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "title": "SOURCE ROUTER",
+      "properties": {
+        "Node name for S&R": "StudioLightSourceSelect"
+      },
+      "widgets_values": [
+        "💡 RELIGHT IMAGE"
+      ],
+      "widgets_values_named": {
+        "mode": "💡 RELIGHT IMAGE"
+      },
+      "color": "#20252d",
+      "bgcolor": "#14181e"
+    },
+    {
+      "id": 122,
+      "type": "StudioLightModeSwitch",
+      "pos": [
+        -4220,
+        -320
+      ],
+      "size": [
+        780,
+        130
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "mode",
+          "name": "mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "mode"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "mode",
+          "name": "mode",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            69
+          ]
+        }
+      ],
+      "title": "STUDIO MODE SWITCH (💡 RELIGHT IMAGE | ✨ CREATE FROM PROMPT)",
+      "properties": {
+        "Node name for S&R": "StudioLightModeSwitch"
+      },
+      "widgets_values": [
+        "💡 RELIGHT IMAGE"
+      ],
+      "widgets_values_named": {
+        "mode": "💡 RELIGHT IMAGE"
+      },
+      "color": "#20252d",
+      "bgcolor": "#14181e"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      112,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      112,
+      0,
+      11,
+      0,
+      "MODEL"
+    ],
+    [
+      3,
+      1,
+      0,
+      113,
+      0,
+      "MODEL"
+    ],
+    [
+      4,
+      113,
+      0,
+      118,
+      0,
+      "MODEL"
+    ],
+    [
+      5,
+      118,
+      0,
+      115,
+      0,
+      "MODEL"
+    ],
+    [
+      6,
+      115,
+      0,
+      25,
+      0,
+      "MODEL"
+    ],
+    [
+      7,
+      2,
+      0,
+      5,
+      0,
+      "CLIP"
+    ],
+    [
+      8,
+      2,
+      0,
+      9,
+      0,
+      "CLIP"
+    ],
+    [
+      9,
+      2,
+      0,
+      116,
+      0,
+      "CLIP"
+    ],
+    [
+      10,
+      6,
+      0,
+      8,
+      0,
+      "STRING"
+    ],
+    [
+      11,
+      8,
+      1,
+      9,
+      1,
+      "STRING"
+    ],
+    [
+      12,
+      3,
+      0,
+      12,
+      1,
+      "VAE"
+    ],
+    [
+      13,
+      3,
+      0,
+      114,
+      1,
+      "VAE"
+    ],
+    [
+      14,
+      3,
+      0,
+      20,
+      1,
+      "VAE"
+    ],
+    [
+      15,
+      3,
+      0,
+      115,
+      4,
+      "VAE"
+    ],
+    [
+      16,
+      3,
+      0,
+      26,
+      1,
+      "VAE"
+    ],
+    [
+      17,
+      9,
+      0,
+      11,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      18,
+      5,
+      0,
+      11,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      19,
+      4,
+      0,
+      11,
+      3,
+      "LATENT"
+    ],
+    [
+      20,
+      11,
+      0,
+      12,
+      0,
+      "LATENT"
+    ],
+    [
+      21,
+      12,
+      0,
+      120,
+      1,
+      "IMAGE"
+    ],
+    [
+      22,
+      105,
+      0,
+      120,
+      2,
+      "IMAGE"
+    ],
+    [
+      23,
+      120,
+      0,
+      13,
+      0,
+      "IMAGE"
+    ],
+    [
+      24,
+      120,
+      0,
+      114,
+      0,
+      "IMAGE"
+    ],
+    [
+      25,
+      114,
+      0,
+      115,
+      1,
+      "LATENT"
+    ],
+    [
+      26,
+      120,
+      0,
+      58,
+      0,
+      "IMAGE"
+    ],
+    [
+      27,
+      120,
+      0,
+      92,
+      0,
+      "IMAGE"
+    ],
+    [
+      28,
+      120,
+      0,
+      87,
+      1,
+      "IMAGE"
+    ],
+    [
+      29,
+      120,
+      0,
+      14,
+      0,
+      "IMAGE"
+    ],
+    [
+      30,
+      120,
+      0,
+      29,
+      0,
+      "IMAGE"
+    ],
+    [
+      31,
+      120,
+      0,
+      17,
+      0,
+      "IMAGE"
+    ],
+    [
+      32,
+      120,
+      0,
+      116,
+      1,
+      "IMAGE"
+    ],
+    [
+      33,
+      120,
+      0,
+      115,
+      5,
+      "IMAGE"
+    ],
+    [
+      34,
+      58,
+      1,
+      92,
+      1,
+      "IMAGE"
+    ],
+    [
+      35,
+      58,
+      1,
+      60,
+      0,
+      "IMAGE"
+    ],
+    [
+      36,
+      58,
+      2,
+      61,
+      0,
+      "IMAGE"
+    ],
+    [
+      37,
+      58,
+      3,
+      63,
+      0,
+      "IMAGE"
+    ],
+    [
+      38,
+      58,
+      4,
+      64,
+      0,
+      "IMAGE"
+    ],
+    [
+      39,
+      58,
+      1,
+      87,
+      2,
+      "IMAGE"
+    ],
+    [
+      40,
+      92,
+      0,
+      87,
+      0,
+      "IMAGE"
+    ],
+    [
+      41,
+      92,
+      0,
+      17,
+      1,
+      "IMAGE"
+    ],
+    [
+      42,
+      87,
+      0,
+      88,
+      0,
+      "IMAGE"
+    ],
+    [
+      43,
+      87,
+      1,
+      89,
+      0,
+      "MASK"
+    ],
+    [
+      44,
+      87,
+      1,
+      17,
+      4,
+      "MASK"
+    ],
+    [
+      45,
+      89,
+      0,
+      90,
+      0,
+      "IMAGE"
+    ],
+    [
+      46,
+      14,
+      0,
+      31,
+      0,
+      "IMAGE"
+    ],
+    [
+      47,
+      14,
+      0,
+      15,
+      0,
+      "IMAGE"
+    ],
+    [
+      48,
+      29,
+      0,
+      30,
+      0,
+      "IMAGE"
+    ],
+    [
+      49,
+      29,
+      0,
+      15,
+      1,
+      "IMAGE"
+    ],
+    [
+      50,
+      15,
+      0,
+      32,
+      0,
+      "IMAGE"
+    ],
+    [
+      51,
+      15,
+      1,
+      16,
+      0,
+      "IMAGE"
+    ],
+    [
+      52,
+      15,
+      4,
+      17,
+      2,
+      "STUDIOLIGHT_TELEMETRY"
+    ],
+    [
+      53,
+      8,
+      0,
+      17,
+      3,
+      "STUDIOLIGHT_SCENE_CONTRACT"
+    ],
+    [
+      54,
+      17,
+      0,
+      19,
+      0,
+      "IMAGE"
+    ],
+    [
+      55,
+      17,
+      0,
+      20,
+      0,
+      "IMAGE"
+    ],
+    [
+      56,
+      17,
+      1,
+      93,
+      0,
+      "IMAGE"
+    ],
+    [
+      57,
+      20,
+      0,
+      115,
+      7,
+      "LATENT"
+    ],
+    [
+      58,
+      20,
+      0,
+      25,
+      3,
+      "LATENT"
+    ],
+    [
+      59,
+      8,
+      0,
+      110,
+      0,
+      "STUDIOLIGHT_SCENE_CONTRACT"
+    ],
+    [
+      60,
+      8,
+      2,
+      110,
+      1,
+      "STRING"
+    ],
+    [
+      61,
+      15,
+      2,
+      110,
+      2,
+      "STRING"
+    ],
+    [
+      62,
+      15,
+      4,
+      110,
+      3,
+      "STUDIOLIGHT_TELEMETRY"
+    ],
+    [
+      63,
+      110,
+      0,
+      22,
+      0,
+      "STRING"
+    ],
+    [
+      64,
+      110,
+      0,
+      116,
+      3,
+      "STRING"
+    ],
+    [
+      65,
+      116,
+      0,
+      25,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      66,
+      5,
+      0,
+      25,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      67,
+      25,
+      0,
+      26,
+      0,
+      "LATENT"
+    ],
+    [
+      68,
+      26,
+      0,
+      27,
+      0,
+      "IMAGE"
+    ],
+    [
+      69,
+      122,
+      0,
+      120,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "STEP 1 — CHOOSE MODE & INPUTS",
+      "bounding": [
+        -4240,
+        -400,
+        820,
+        810
+      ],
+      "color": "#1c3336",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 9,
+      "title": "MODELS",
+      "bounding": [
+        -4240,
+        430,
+        820,
+        580
+      ],
+      "color": "#262c33",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "STEP 2 — ✨ CREATE FROM PROMPT",
+      "bounding": [
+        -3340,
+        -400,
+        420,
+        1140
+      ],
+      "color": "#182b3a",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "STEP 3 — ACTIVE SOURCE PLATE",
+      "bounding": [
+        -2840,
+        -400,
+        420,
+        710
+      ],
+      "color": "#262b33",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "4A. DE-LIGHT (Strip Existing Light)",
+      "bounding": [
+        -2380,
+        -400,
+        1220,
+        920
+      ],
+      "color": "#1f2336",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "4B. SUBJECT MASK (Auto-Isolate)",
+      "bounding": [
+        -2380,
+        520,
+        1220,
+        490
+      ],
+      "color": "#362133",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "STEP 5 — 3D STUDIO LIGHT RIG",
+      "bounding": [
+        -1120,
+        -400,
+        1220,
+        1410
+      ],
+      "color": "#172e24",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 7,
+      "title": "STEP 6 — PROMPT SYNC",
+      "bounding": [
+        140,
+        -400,
+        420,
+        830
+      ],
+      "color": "#2a2038",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 8,
+      "title": "STEP 7 — FINAL RENDER",
+      "bounding": [
+        600,
+        -400,
+        990,
+        1060
+      ],
+      "color": "#172838",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 2.4260708112088833,
+      "offset": [
+        4205.237469669582,
+        595.169514254899
+      ]
+    },
+    "frontendVersion": "1.55.18",
+    "workflow_name": "StudioLight v1.5 — Krea 2 Raw + Identity Lock"
+  },
+  "version": 0.4
+}

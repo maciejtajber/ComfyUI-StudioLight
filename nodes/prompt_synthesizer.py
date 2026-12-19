@@ -9,7 +9,7 @@ optimized for Flux.1 and SDXL attention without leaking physical studio hardware
 """
 
 from typing import Dict, Any, Optional, List
-from .color_utils import kelvin_to_mood
+from .color_utils import kelvin_to_mood, MODIFIER_PRESETS
 from .prompt_sanitizer import detect_scene_context
 
 
@@ -66,6 +66,33 @@ def get_azimuth_direction_token(
             return "rear left rim kicker"
         else:
             return "direct rear backlight"
+
+    if "Krea 2" in target_engine:
+        if elev > 50:
+            elev_adj = "a steep overhead"
+        elif elev > 15:
+            elev_adj = "an elevated"
+        elif elev >= -10:
+            elev_adj = "an eye-level"
+        else:
+            elev_adj = "a low"
+
+        if abs(az) <= 18:
+            return f"from {elev_adj} frontal angle"
+        elif 18 < az <= 65:
+            return f"from {elev_adj} front-right angle"
+        elif -65 <= az < -18:
+            return f"from {elev_adj} front-left angle"
+        elif 65 < az <= 115:
+            return f"from {elev_adj} right side"
+        elif -115 <= az < -65:
+            return f"from {elev_adj} left side"
+        elif 115 < az <= 165:
+            return f"from {elev_adj} rear-right"
+        elif -165 <= az < -115:
+            return f"from {elev_adj} rear-left"
+        else:
+            return f"from {elev_adj} behind"
 
     if elev > 50:
         elev_str = "from steep overhead angle"
@@ -158,6 +185,39 @@ def synthesize_high_signal_prompt(
             tags.append(f"rim kicker from {r_dir}, {r_mood}")
         tags.extend(["chiaroscuro", "calibrated lighting", "8k photography", "high dynamic range"])
         return ", " + ", ".join(tags)
+
+    # --- KREA 2 ENGINE (PURE OPTICAL QWEN3-VL CUES; NO HARDWARE NOUNS, NO MANDATORY PORTRAIT BIAS) ---
+    if "Krea 2" in target_engine:
+        def _krea2_optical(mod_name: str) -> str:
+            preset = MODIFIER_PRESETS.get(mod_name)
+            return preset["token"] if preset and "token" in preset else _modifier_to_optical_phrase(mod_name)
+
+        k_active = bool(k_enabled) and float(key_params.get("intensity", 1.0)) > 0.01
+        k_int = float(key_params.get("intensity", 1.0))
+        f_int = float(fill_params.get("intensity", 0.0))
+        r_int = float(rim_params.get("intensity", 0.0))
+
+        parts = []
+        if k_active:
+            k_weight = "strong" if k_int >= 1.25 else ("subtle" if k_int <= 0.45 else "calibrated")
+            k_opt = _krea2_optical(k_mod_raw)
+            k_role = "split key light" if (abs(float(k_az)) >= 55 and not f_enabled and k_int >= 1.0) else "key light"
+            parts.append(f"{k_weight} {k_kelvin}K {k_mood} {k_role} {k_dir} with {k_opt}")
+        if f_enabled:
+            f_kelvin = int(fill_params.get("kelvin", 4800))
+            f_weight = "balanced" if f_int >= 0.45 else "subtle"
+            f_opt = _krea2_optical(fill_params.get("modifier", "Octabox (Soft)"))
+            parts.append(f"{f_weight} {f_kelvin}K {f_mood} fill illumination {f_dir} with {f_opt}")
+        if r_enabled:
+            r_kelvin = int(rim_params.get("kelvin", 6500))
+            r_weight = "crisp prominent" if r_int >= 1.15 else "delicate"
+            parts.append(f"{r_weight} {r_kelvin}K {r_mood} edge rim light along outer silhouette {r_dir}")
+
+        if not parts:
+            return ""
+        if k_active and not f_enabled and k_int >= 1.0:
+            parts.append("deep unlit shadow side")
+        return ", ".join(parts)
 
     # --- FLUX.1 / FLUX.2 ENGINE (SURFACE-RESPONSE & CONTINUOUS TONAL WRAP — ZERO SHADOW-CASTING VERBS) ---
     clauses = []
